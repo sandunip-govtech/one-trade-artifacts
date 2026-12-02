@@ -513,6 +513,14 @@
             {
               "const": "0604.90.00",
               "title": "0604.90.00 - Matured Leaves Based Products"
+            },
+            {
+              "const": "0906.11.00",
+              "title": "0906.11.00 - Cinnamon (Cinnamomum zeylanicum), neither crushed nor ground"
+            },
+            {
+              "const": "0906.20.00",
+              "title": "0906.20.00 - Cinnamon, crushed or ground"
             }
           ]
         },

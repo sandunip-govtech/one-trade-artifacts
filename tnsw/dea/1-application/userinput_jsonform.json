@@ -1,0 +1,449 @@
+{
+  "id": "dea-cinnamon-application--user-form",
+  "title": "DEA Cinnamon Export Quality Certificate Application",
+  "schema": {
+    "type": "object",
+    "properties": {
+      "exporter_name": {
+        "type": "string",
+        "title": "Exporter Name",
+        "minLength": 1,
+        "example": "Ceylon Spice Exports (Pvt) Ltd"
+      },
+      "exporter_email": {
+        "type": "string",
+        "format": "email",
+        "title": "Exporter Email",
+        "example": "exports@ceylonspice.lk"
+      },
+      "dea_registration_number": {
+        "type": "string",
+        "title": "DEA Exporter Registration No.",
+        "description": "Format DEA/SPX/YYYY/NNNN",
+        "pattern": "^DEA/SPX/[0-9]{4}/[0-9]{4}$",
+        "example": "DEA/SPX/2026/0142"
+      },
+      "destination_country": {
+        "type": "string",
+        "title": "Destination Country",
+        "minLength": 1,
+        "example": "Mexico"
+      },
+      "expected_export_date": {
+        "type": "string",
+        "format": "date",
+        "title": "Expected Export Date",
+        "example": "2026-12-20"
+      },
+      "ceylon_cinnamon_gi": {
+        "type": "boolean",
+        "title": "The consignment carries the Ceylon Cinnamon GI mark",
+        "default": false,
+        "example": false
+      },
+      "edb_gi_authorisation": {
+        "type": "string",
+        "format": "file",
+        "title": "EDB Ceylon Cinnamon GI Authorisation",
+        "description": "Required when the consignment carries the Ceylon Cinnamon GI mark.",
+        "x-file": {
+          "accept": ".pdf,.png,.jpg,.jpeg"
+        },
+        "x-globalContext": {
+          "readFrom": "none"
+        }
+      },
+      "lots": {
+        "type": "array",
+        "title": "Cinnamon Lots",
+        "minItems": 1,
+        "items": {
+          "type": "object",
+          "properties": {
+            "hs_code": {
+              "type": "string",
+              "title": "HS Code",
+              "oneOf": [
+                {
+                  "const": "0906.11.00",
+                  "title": "0906.11.00 - Cinnamon, neither crushed nor ground"
+                },
+                {
+                  "const": "0906.20.00",
+                  "title": "0906.20.00 - Cinnamon, crushed or ground"
+                }
+              ]
+            },
+            "product_form": {
+              "type": "string",
+              "title": "Product Form",
+              "oneOf": [
+                {
+                  "const": "quills",
+                  "title": "Quills"
+                },
+                {
+                  "const": "quillings",
+                  "title": "Quillings"
+                },
+                {
+                  "const": "featherings",
+                  "title": "Featherings"
+                },
+                {
+                  "const": "chips",
+                  "title": "Chips"
+                },
+                {
+                  "const": "powder",
+                  "title": "Powder"
+                }
+              ]
+            },
+            "grade": {
+              "type": "string",
+              "title": "Declared Grade",
+              "description": "Quills carry a quill grade; every other form is 'Not graded'.",
+              "oneOf": [
+                {
+                  "const": "ALBA",
+                  "title": "Alba"
+                },
+                {
+                  "const": "C5_SPECIAL",
+                  "title": "C5 Special"
+                },
+                {
+                  "const": "C5",
+                  "title": "C5"
+                },
+                {
+                  "const": "C4",
+                  "title": "C4"
+                },
+                {
+                  "const": "M5",
+                  "title": "M5"
+                },
+                {
+                  "const": "M4",
+                  "title": "M4"
+                },
+                {
+                  "const": "H1",
+                  "title": "H1"
+                },
+                {
+                  "const": "H2",
+                  "title": "H2"
+                },
+                {
+                  "const": "not_graded",
+                  "title": "Not graded"
+                }
+              ]
+            },
+            "net_weight_kg": {
+              "type": "number",
+              "title": "Net Weight (kg)",
+              "exclusiveMinimum": 0,
+              "example": 500
+            },
+            "number_of_packages": {
+              "type": "integer",
+              "title": "Number of Packages",
+              "minimum": 1,
+              "example": 20
+            },
+            "packaging": {
+              "type": "string",
+              "title": "Packaging",
+              "oneOf": [
+                {
+                  "const": "bales",
+                  "title": "Bales"
+                },
+                {
+                  "const": "cartons",
+                  "title": "Cartons"
+                },
+                {
+                  "const": "pp_bags",
+                  "title": "PP Bags"
+                }
+              ]
+            }
+          },
+          "required": [
+            "hs_code",
+            "product_form",
+            "grade",
+            "net_weight_kg",
+            "number_of_packages",
+            "packaging"
+          ],
+          "allOf": [
+            {
+              "if": {
+                "properties": {
+                  "product_form": {
+                    "const": "quills"
+                  }
+                },
+                "required": [
+                  "product_form"
+                ]
+              },
+              "then": {
+                "properties": {
+                  "grade": {
+                    "enum": [
+                      "ALBA",
+                      "C5_SPECIAL",
+                      "C5",
+                      "C4",
+                      "M5",
+                      "M4",
+                      "H1",
+                      "H2"
+                    ]
+                  }
+                }
+              }
+            },
+            {
+              "if": {
+                "properties": {
+                  "product_form": {
+                    "enum": [
+                      "quillings",
+                      "featherings",
+                      "chips",
+                      "powder"
+                    ]
+                  }
+                },
+                "required": [
+                  "product_form"
+                ]
+              },
+              "then": {
+                "properties": {
+                  "grade": {
+                    "const": "not_graded"
+                  }
+                }
+              }
+            }
+          ]
+        }
+      },
+      "proforma_invoice": {
+        "type": "string",
+        "format": "file",
+        "title": "Proforma Invoice",
+        "x-file": {
+          "accept": ".pdf,.png,.jpg,.jpeg"
+        }
+      },
+      "packing_list": {
+        "type": "string",
+        "format": "file",
+        "title": "Packing List",
+        "x-file": {
+          "accept": ".pdf,.png,.jpg,.jpeg"
+        }
+      },
+      "remarks": {
+        "type": "string",
+        "title": "Remarks (Optional)"
+      }
+    },
+    "required": [
+      "exporter_name",
+      "exporter_email",
+      "dea_registration_number",
+      "destination_country",
+      "expected_export_date",
+      "ceylon_cinnamon_gi",
+      "lots",
+      "proforma_invoice",
+      "packing_list"
+    ],
+    "allOf": [
+      {
+        "if": {
+          "properties": {
+            "ceylon_cinnamon_gi": {
+              "const": true
+            }
+          },
+          "required": [
+            "ceylon_cinnamon_gi"
+          ]
+        },
+        "then": {
+          "required": [
+            "edb_gi_authorisation"
+          ]
+        }
+      }
+    ]
+  },
+  "uiSchema": {
+    "type": "Categorization",
+    "options": {
+      "variant": "stepper"
+    },
+    "elements": [
+      {
+        "type": "Category",
+        "label": "Exporter",
+        "elements": [
+          {
+            "type": "HorizontalLayout",
+            "elements": [
+              {
+                "type": "Control",
+                "scope": "#/properties/exporter_name"
+              },
+              {
+                "type": "Control",
+                "scope": "#/properties/exporter_email"
+              }
+            ]
+          },
+          {
+            "type": "Control",
+            "scope": "#/properties/dea_registration_number"
+          }
+        ]
+      },
+      {
+        "type": "Category",
+        "label": "Shipment",
+        "elements": [
+          {
+            "type": "HorizontalLayout",
+            "elements": [
+              {
+                "type": "Control",
+                "scope": "#/properties/destination_country"
+              },
+              {
+                "type": "Control",
+                "scope": "#/properties/expected_export_date"
+              }
+            ]
+          },
+          {
+            "type": "Control",
+            "scope": "#/properties/ceylon_cinnamon_gi"
+          },
+          {
+            "type": "Control",
+            "scope": "#/properties/edb_gi_authorisation",
+            "rule": {
+              "effect": "SHOW",
+              "condition": {
+                "scope": "#/properties/ceylon_cinnamon_gi",
+                "schema": {
+                  "const": true
+                }
+              }
+            }
+          }
+        ]
+      },
+      {
+        "type": "Category",
+        "label": "Cinnamon Lots",
+        "options": {
+          "description": "Add one lot for each product form and grade in this consignment."
+        },
+        "elements": [
+          {
+            "type": "Control",
+            "scope": "#/properties/lots",
+            "options": {
+              "detail": {
+                "type": "VerticalLayout",
+                "elements": [
+                  {
+                    "type": "HorizontalLayout",
+                    "elements": [
+                      {
+                        "type": "Control",
+                        "scope": "#/properties/hs_code"
+                      },
+                      {
+                        "type": "Control",
+                        "scope": "#/properties/product_form"
+                      },
+                      {
+                        "type": "Control",
+                        "scope": "#/properties/grade"
+                      }
+                    ]
+                  },
+                  {
+                    "type": "HorizontalLayout",
+                    "elements": [
+                      {
+                        "type": "Control",
+                        "scope": "#/properties/net_weight_kg"
+                      },
+                      {
+                        "type": "Control",
+                        "scope": "#/properties/number_of_packages"
+                      },
+                      {
+                        "type": "Control",
+                        "scope": "#/properties/packaging"
+                      }
+                    ]
+                  }
+                ]
+              },
+              "display": "cards",
+              "itemLabel": "Lot",
+              "summary": "{product_form} · {grade}",
+              "summaryDetail": "{net_weight_kg} kg · {number_of_packages} packages",
+              "totals": [
+                {
+                  "field": "net_weight_kg",
+                  "label": "{sum} kg net"
+                },
+                {
+                  "field": "number_of_packages",
+                  "label": "{sum} packages"
+                }
+              ]
+            }
+          }
+        ]
+      },
+      {
+        "type": "Category",
+        "label": "Documents",
+        "elements": [
+          {
+            "type": "Control",
+            "scope": "#/properties/proforma_invoice"
+          },
+          {
+            "type": "Control",
+            "scope": "#/properties/packing_list"
+          },
+          {
+            "type": "Control",
+            "scope": "#/properties/remarks",
+            "options": {
+              "multi": true
+            }
+          }
+        ]
+      }
+    ]
+  }
+}

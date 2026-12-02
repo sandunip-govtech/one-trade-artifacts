@@ -1,0 +1,116 @@
+{
+  "id": "dea-application-review--officer-form",
+  "title": "DEA Officer Application Review",
+  "schema": {
+    "type": "object",
+    "properties": {
+      "review_outcome": {
+        "type": "string",
+        "title": "Review Outcome",
+        "oneOf": [
+          {
+            "const": "approve",
+            "title": "Approve (send to quality inspection)"
+          },
+          {
+            "const": "needs_more_info",
+            "title": "Needs More Information (send back to the exporter)"
+          }
+        ],
+        "example": "approve"
+      },
+      "dea_registration_valid": {
+        "type": "boolean",
+        "title": "I confirm the DEA exporter registration is valid",
+        "default": false
+      },
+      "comment": {
+        "type": "string",
+        "title": "Comments for the Exporter (required if Needs More Information)",
+        "example": "The packing list does not match the declared lots."
+      }
+    },
+    "required": [
+      "review_outcome"
+    ],
+    "allOf": [
+      {
+        "if": {
+          "properties": {
+            "review_outcome": {
+              "const": "approve"
+            }
+          },
+          "required": [
+            "review_outcome"
+          ]
+        },
+        "then": {
+          "properties": {
+            "dea_registration_valid": {
+              "const": true
+            }
+          },
+          "required": [
+            "dea_registration_valid"
+          ]
+        }
+      },
+      {
+        "if": {
+          "properties": {
+            "review_outcome": {
+              "const": "needs_more_info"
+            }
+          },
+          "required": [
+            "review_outcome"
+          ]
+        },
+        "then": {
+          "required": [
+            "comment"
+          ]
+        }
+      }
+    ]
+  },
+  "uiSchema": {
+    "type": "VerticalLayout",
+    "elements": [
+      {
+        "type": "Control",
+        "scope": "#/properties/review_outcome"
+      },
+      {
+        "type": "Control",
+        "scope": "#/properties/dea_registration_valid",
+        "rule": {
+          "effect": "SHOW",
+          "condition": {
+            "scope": "#/properties/review_outcome",
+            "schema": {
+              "const": "approve"
+            }
+          }
+        }
+      },
+      {
+        "type": "Control",
+        "scope": "#/properties/comment",
+        "options": {
+          "multi": true
+        },
+        "rule": {
+          "effect": "SHOW",
+          "condition": {
+            "scope": "#/properties/review_outcome",
+            "schema": {
+              "const": "needs_more_info"
+            }
+          }
+        }
+      }
+    ]
+  }
+}

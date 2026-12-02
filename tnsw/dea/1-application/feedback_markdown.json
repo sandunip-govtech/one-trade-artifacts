@@ -1,0 +1,4 @@
+{
+  "id": "dea-cinnamon-application--feedback",
+  "template": "### DEA Officer Feedback\n\nThe DEA officer has returned your application. Please address the following comments, then resubmit:\n\n> {{.}}"
+}

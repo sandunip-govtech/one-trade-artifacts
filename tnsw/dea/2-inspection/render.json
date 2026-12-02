@@ -1,0 +1,51 @@
+{
+  "id": "dea-cinnamon-inspection-flow:render",
+  "type": "APPLICATION",
+  "title": "[DEA] Cinnamon Quality Inspection",
+  "files": [
+    "submission.edb_gi_authorisation",
+    "submission.proforma_invoice",
+    "submission.packing_list",
+    "inspectionform.inspection_report"
+  ],
+  "sections": {
+    "waiting_message": {
+      "templateId": "dea-cinnamon-inspection--waiting",
+      "title": "Inspection Status",
+      "projector": "MARKDOWN",
+      "visibleWhen": {
+        "states": [
+          "QUEUED_EXTERNALLY"
+        ]
+      }
+    },
+    "result_message": {
+      "templateId": "dea-cinnamon-inspection--result",
+      "title": "Inspection Result",
+      "projector": "MARKDOWN",
+      "visibleWhen": {
+        "states": [
+          "COMPLETED"
+        ]
+      }
+    }
+  },
+  "layouts": {
+    "1": [
+      "result_message",
+      "waiting_message"
+    ]
+  },
+  "states": {
+    "QUEUED_EXTERNALLY": {
+      "order": {
+        "$ref": "#/layouts/1"
+      }
+    },
+    "COMPLETED": {
+      "order": {
+        "$ref": "#/layouts/1"
+      }
+    }
+  }
+}

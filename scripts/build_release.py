@@ -21,7 +21,7 @@ Inputs:
               release notes open with it and release.json records it. The
               release workflow always passes it.
 
-Per bundle (cda, efc, fcau, npqs, sltb, tnsw, each read from <bundle>/manifest.json):
+Per bundle (cda, dea, efc, fcau, npqs, sltb, tnsw, each read from <bundle>/manifest.json):
   - Each listed file is stored under a name that carries the first 16 hex
     characters of its SHA-256, e.g. 1-apply/render.json becomes
     1-apply/render.3fa9c1e07b2d4a61.json, so an unchanged file keeps its name
@@ -106,7 +106,7 @@ import tarfile
 from dataclasses import dataclass, field
 from pathlib import Path
 
-BUNDLES = ("cda", "efc", "fcau", "npqs", "sltb", "tnsw")
+BUNDLES = ("cda", "dea", "efc", "fcau", "npqs", "sltb", "tnsw")
 MANIFEST = "manifest.json"
 SUMMARY = "release.json"
 SNAPSHOT = "snapshot.tar.gz"

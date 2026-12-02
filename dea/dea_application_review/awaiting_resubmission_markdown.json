@@ -1,0 +1,4 @@
+{
+  "id": "dea-application-review--awaiting-resubmission",
+  "template": "Sent back to the exporter for more information. Waiting for their resubmission.{{if .comment}}\n\n> **Your comments**: {{.comment}}{{end}}"
+}

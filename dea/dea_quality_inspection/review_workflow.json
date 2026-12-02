@@ -1,0 +1,63 @@
+{
+  "id": "dea-quality-inspection--inspection-workflow",
+  "name": "DEA Cinnamon Quality Inspection — Officer Inspection",
+  "nodes": [
+    {
+      "id": "start",
+      "type": "START"
+    },
+    {
+      "id": "officer_inspection",
+      "type": "TASK",
+      "task_template_id": "dea-quality-inspection--officer-inspection",
+      "input_mapping": {
+        "submission?": "submission"
+      },
+      "output_mapping": {
+        "inspection_date": "reviewform.inspection_date",
+        "moisture_pct": "reviewform.moisture_pct",
+        "volatile_oil_pct": "reviewform.volatile_oil_pct",
+        "extraneous_matter_pct": "reviewform.extraneous_matter_pct",
+        "grades_confirmed": "reviewform.grades_confirmed",
+        "inspection_report": "reviewform.inspection_report",
+        "inspection_outcome": "reviewform.inspection_outcome",
+        "certificate_no?": "reviewform.certificate_no",
+        "remarks?": "reviewform.remarks"
+      }
+    },
+    {
+      "id": "notify_decision",
+      "type": "TASK",
+      "task_template_id": "dea-quality-inspection--notify-decision",
+      "input_mapping": {
+        "callbackToken": "callbackToken",
+        "reviewform?": "reviewform",
+        "submission?": "submission",
+        "taskId": "taskId",
+        "reviewform.inspection_outcome": "payload.command",
+        "reviewform": "payload.payload"
+      }
+    },
+    {
+      "id": "end",
+      "type": "END"
+    }
+  ],
+  "edges": [
+    {
+      "id": "e1",
+      "source_id": "start",
+      "target_id": "officer_inspection"
+    },
+    {
+      "id": "e2",
+      "source_id": "officer_inspection",
+      "target_id": "notify_decision"
+    },
+    {
+      "id": "e3",
+      "source_id": "notify_decision",
+      "target_id": "end"
+    }
+  ]
+}

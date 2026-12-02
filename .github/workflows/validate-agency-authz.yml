@@ -9,6 +9,7 @@ on:
       - "tnsw/**"
       - "*/manifest.json"
       - "cda/**"
+      - "dea/**"
       - "efc/**"
       - "fcau/**"
       - "npqs/**"

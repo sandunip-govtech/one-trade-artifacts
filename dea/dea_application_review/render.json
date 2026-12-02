@@ -1,0 +1,97 @@
+{
+  "id": "dea-application-review--review:render",
+  "type": "APPLICATION",
+  "title": "DEA Cinnamon Export Application Review",
+  "files": [
+    "submission.edb_gi_authorisation",
+    "submission.proforma_invoice",
+    "submission.packing_list"
+  ],
+  "sections": {
+    "previous_review": {
+      "templateId": "dea-application-review--previous-review",
+      "title": "Previous Review",
+      "projector": "MARKDOWN",
+      "dataKey": "previous_comment",
+      "visibleWhen": {
+        "states": [
+          "PENDING_USER"
+        ],
+        "requireDataKey": "previous_comment"
+      }
+    },
+    "submission_view": {
+      "templateId": "dea-cinnamon-application--user-form",
+      "title": "Submitted Application",
+      "projector": "FORM",
+      "dataKey": "submission"
+    },
+    "review_form": {
+      "templateId": "dea-application-review--officer-form",
+      "title": "Officer Review",
+      "projector": "FORM",
+      "dataKey": "reviewform",
+      "handles": [
+        {
+          "command": "submit",
+          "label": "Submit Review",
+          "element": "primary_action"
+        }
+      ]
+    },
+    "status_message": {
+      "templateId": "dea-application-review--submission-view",
+      "title": "Review Status",
+      "projector": "MARKDOWN",
+      "visibleWhen": {
+        "states": [
+          "QUEUED_EXTERNALLY"
+        ],
+        "requireDataKey": "callbackToken"
+      }
+    },
+    "awaiting_resubmission": {
+      "templateId": "dea-application-review--awaiting-resubmission",
+      "title": "Review Status",
+      "projector": "MARKDOWN",
+      "dataKey": "reviewform",
+      "visibleWhen": {
+        "states": [
+          "QUEUED_EXTERNALLY"
+        ],
+        "requireDataKey": "replyToken"
+      }
+    }
+  },
+  "layouts": {
+    "1": [
+      "status_message",
+      "awaiting_resubmission",
+      "previous_review",
+      "submission_view",
+      "review_form"
+    ]
+  },
+  "states": {
+    "PENDING_USER": {
+      "actions": [
+        {
+          "command": "submit"
+        }
+      ],
+      "order": {
+        "$ref": "#/layouts/1"
+      }
+    },
+    "QUEUED_EXTERNALLY": {
+      "order": {
+        "$ref": "#/layouts/1"
+      }
+    },
+    "COMPLETED": {
+      "order": {
+        "$ref": "#/layouts/1"
+      }
+    }
+  }
+}

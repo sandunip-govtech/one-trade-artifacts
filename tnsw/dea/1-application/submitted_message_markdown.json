@@ -1,0 +1,4 @@
+{
+  "id": "dea-cinnamon-application--submitted-message",
+  "template": "{{if .rejection_reason}}### Application Resubmitted\n\nYour corrected cinnamon export application has been resubmitted. A DEA officer will review the updated details.{{else}}### Application Submitted\n\nYour cinnamon export application has been submitted. A DEA officer will review it and confirm your DEA exporter registration.{{end}}\n\n{{with .userform}}* **DEA Registration No.**: [`{{.dea_registration_number}}`](copy:)\n{{end}}* **Status**: Awaiting DEA officer review"
+}

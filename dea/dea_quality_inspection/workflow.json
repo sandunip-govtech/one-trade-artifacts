@@ -1,0 +1,37 @@
+{
+  "id": "dea_quality_inspection",
+  "name": "DEA Cinnamon Quality Inspection",
+  "nodes": [
+    {
+      "id": "start",
+      "type": "START"
+    },
+    {
+      "id": "inspect_lots",
+      "type": "TASK",
+      "task_template_id": "dea-quality-inspection--inspection",
+      "input_mapping": {
+        "callbackToken": "callbackToken",
+        "notification?": "submission",
+        "taskId": "taskId",
+        "consignmentId": "consignmentId"
+      }
+    },
+    {
+      "id": "end",
+      "type": "END"
+    }
+  ],
+  "edges": [
+    {
+      "id": "e1",
+      "source_id": "start",
+      "target_id": "inspect_lots"
+    },
+    {
+      "id": "e2",
+      "source_id": "inspect_lots",
+      "target_id": "end"
+    }
+  ]
+}

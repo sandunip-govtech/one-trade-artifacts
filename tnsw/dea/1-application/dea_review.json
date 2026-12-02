@@ -1,0 +1,20 @@
+{
+  "id": "dea-cinnamon-application--dea-review",
+  "task_type": "EXTERNAL_REVIEW",
+  "output_namespace": "reviewerform",
+  "plugin_properties": {
+    "service_id": "dea",
+    "path": "/api/v1/internal/cases/{caseId}/flows",
+    "service_workflow_id": "dea_application_review",
+    "reply_command": "resubmit"
+  },
+  "extensions": [
+    {
+      "id": "authz",
+      "phase": "PRE_RESUME",
+      "properties": {
+        "QUEUED_EXTERNALLY": { "approve": ["dea"], "needs_more_info": ["dea"] }
+      }
+    }
+  ]
+}

@@ -1,0 +1,46 @@
+{
+  "id": "dea-cinnamon-inspection-flow",
+  "name": "DEA Quality Inspection",
+  "nodes": [
+    {
+      "id": "start",
+      "type": "START"
+    },
+    {
+      "id": "dea_inspection",
+      "type": "TASK",
+      "name": "DEA Quality Inspection",
+      "task_template_id": "dea-cinnamon-inspection--dea-inspection",
+      "input_mapping": {
+        "userform": "submission"
+      },
+      "output_mapping": {
+        "inspection_outcome": "inspectionform.inspection_outcome",
+        "inspection_date": "inspectionform.inspection_date",
+        "grades_confirmed": "inspectionform.grades_confirmed",
+        "moisture_pct": "inspectionform.moisture_pct",
+        "volatile_oil_pct": "inspectionform.volatile_oil_pct",
+        "extraneous_matter_pct": "inspectionform.extraneous_matter_pct",
+        "certificate_no?": "inspectionform.certificate_no",
+        "remarks?": "inspectionform.remarks",
+        "inspection_report": "inspectionform.inspection_report"
+      }
+    },
+    {
+      "id": "end",
+      "type": "END"
+    }
+  ],
+  "edges": [
+    {
+      "id": "e_start",
+      "source_id": "start",
+      "target_id": "dea_inspection"
+    },
+    {
+      "id": "e_inspection_end",
+      "source_id": "dea_inspection",
+      "target_id": "end"
+    }
+  ]
+}

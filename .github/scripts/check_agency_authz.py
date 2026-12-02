@@ -70,7 +70,7 @@ SYSTEM_COMMAND = "submit"
 
 TNSW = "tnsw"
 NAMES = {
-    TNSW: {"roles": {"trader", "cha"}, "clients": {"cda", "efc", "fcau", "govpay", "npqs", "slce", "slpa", "sltb"}},
+    TNSW: {"roles": {"trader", "cha"}, "clients": {"cda", "dea", "efc", "fcau", "govpay", "npqs", "slce", "slpa", "sltb"}},
     "agency": {"roles": {"officer"}, "clients": {TNSW}},
     # nsw-srilanka configs/agency/npqs/config.yaml catalog.roles: the NPPO roles
     # alongside the NPQS Officer.

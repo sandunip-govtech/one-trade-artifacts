@@ -1,0 +1,208 @@
+{
+  "id": "dea-quality-inspection--officer-form",
+  "title": "DEA Cinnamon Quality Inspection",
+  "schema": {
+    "type": "object",
+    "properties": {
+      "inspection_date": {
+        "type": "string",
+        "format": "date",
+        "title": "Date of Inspection",
+        "example": "2026-12-10"
+      },
+      "moisture_pct": {
+        "type": "number",
+        "title": "Moisture (%)",
+        "description": "At most 14% to issue the certificate.",
+        "minimum": 0,
+        "maximum": 100,
+        "example": 12.5
+      },
+      "volatile_oil_pct": {
+        "type": "number",
+        "title": "Volatile Oil (%)",
+        "description": "At least 1.0% to issue the certificate.",
+        "minimum": 0,
+        "maximum": 100,
+        "example": 1.4
+      },
+      "extraneous_matter_pct": {
+        "type": "number",
+        "title": "Extraneous Matter (%)",
+        "description": "At most 1% to issue the certificate.",
+        "minimum": 0,
+        "maximum": 100,
+        "example": 0.5
+      },
+      "grades_confirmed": {
+        "type": "boolean",
+        "title": "I confirm every lot matches its declared product form and grade",
+        "default": false
+      },
+      "inspection_report": {
+        "type": "string",
+        "format": "file",
+        "title": "Inspection Report (PDF)",
+        "description": "The signed inspection report. The exporter can download it.",
+        "x-file": {
+          "accept": ".pdf"
+        }
+      },
+      "inspection_outcome": {
+        "type": "string",
+        "title": "Inspection Outcome",
+        "oneOf": [
+          {
+            "const": "approve",
+            "title": "Approve (issue the quality certificate)"
+          },
+          {
+            "const": "needs_more_info",
+            "title": "Needs More Information (send back to the exporter)"
+          }
+        ],
+        "example": "approve"
+      },
+      "certificate_no": {
+        "type": "string",
+        "title": "Quality Certificate No. (required if Approve)",
+        "pattern": "^DEA/CQC/[0-9]{4}/[0-9]{5}$",
+        "example": "DEA/CQC/2026/00042"
+      },
+      "remarks": {
+        "type": "string",
+        "title": "Remarks for the Exporter (required if Needs More Information)",
+        "example": "Moisture is above 14%. Dry the quills and declare the lots again."
+      }
+    },
+    "required": [
+      "inspection_date",
+      "moisture_pct",
+      "volatile_oil_pct",
+      "extraneous_matter_pct",
+      "grades_confirmed",
+      "inspection_report",
+      "inspection_outcome"
+    ],
+    "allOf": [
+      {
+        "if": {
+          "properties": {
+            "inspection_outcome": {
+              "const": "approve"
+            }
+          },
+          "required": [
+            "inspection_outcome"
+          ]
+        },
+        "then": {
+          "properties": {
+            "moisture_pct": {
+              "maximum": 14
+            },
+            "volatile_oil_pct": {
+              "minimum": 1.0
+            },
+            "extraneous_matter_pct": {
+              "maximum": 1
+            },
+            "grades_confirmed": {
+              "const": true
+            }
+          },
+          "required": [
+            "certificate_no"
+          ]
+        }
+      },
+      {
+        "if": {
+          "properties": {
+            "inspection_outcome": {
+              "const": "needs_more_info"
+            }
+          },
+          "required": [
+            "inspection_outcome"
+          ]
+        },
+        "then": {
+          "required": [
+            "remarks"
+          ]
+        }
+      }
+    ]
+  },
+  "uiSchema": {
+    "type": "VerticalLayout",
+    "elements": [
+      {
+        "type": "Group",
+        "label": "Results",
+        "elements": [
+          {
+            "type": "Control",
+            "scope": "#/properties/inspection_date"
+          },
+          {
+            "type": "HorizontalLayout",
+            "elements": [
+              {
+                "type": "Control",
+                "scope": "#/properties/moisture_pct"
+              },
+              {
+                "type": "Control",
+                "scope": "#/properties/volatile_oil_pct"
+              },
+              {
+                "type": "Control",
+                "scope": "#/properties/extraneous_matter_pct"
+              }
+            ]
+          },
+          {
+            "type": "Control",
+            "scope": "#/properties/grades_confirmed"
+          },
+          {
+            "type": "Control",
+            "scope": "#/properties/inspection_report"
+          }
+        ]
+      },
+      {
+        "type": "Group",
+        "label": "Decision",
+        "elements": [
+          {
+            "type": "Control",
+            "scope": "#/properties/inspection_outcome"
+          },
+          {
+            "type": "Control",
+            "scope": "#/properties/certificate_no",
+            "rule": {
+              "effect": "SHOW",
+              "condition": {
+                "scope": "#/properties/inspection_outcome",
+                "schema": {
+                  "const": "approve"
+                }
+              }
+            }
+          },
+          {
+            "type": "Control",
+            "scope": "#/properties/remarks",
+            "options": {
+              "multi": true
+            }
+          }
+        ]
+      }
+    ]
+  }
+}

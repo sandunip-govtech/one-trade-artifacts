@@ -1,0 +1,74 @@
+{
+  "id": "dea-quality-inspection--inspection:render",
+  "type": "APPLICATION",
+  "title": "DEA Cinnamon Quality Inspection",
+  "files": [
+    "submission.edb_gi_authorisation",
+    "submission.proforma_invoice",
+    "submission.packing_list",
+    "reviewform.inspection_report",
+    "payload.payload.inspection_report"
+  ],
+  "sections": {
+    "submission_view": {
+      "templateId": "dea-cinnamon-application--user-form",
+      "title": "Approved Application",
+      "projector": "FORM",
+      "dataKey": "submission"
+    },
+    "inspection_form": {
+      "templateId": "dea-quality-inspection--officer-form",
+      "title": "Quality Inspection",
+      "projector": "FORM",
+      "dataKey": "reviewform",
+      "handles": [
+        {
+          "command": "submit",
+          "label": "Submit Inspection Result",
+          "element": "primary_action"
+        }
+      ]
+    },
+    "status_message": {
+      "templateId": "dea-quality-inspection--result-sent",
+      "title": "Inspection Status",
+      "projector": "MARKDOWN",
+      "visibleWhen": {
+        "states": [
+          "QUEUED_EXTERNALLY",
+          "COMPLETED"
+        ],
+        "requireDataKey": "reviewform"
+      }
+    }
+  },
+  "layouts": {
+    "1": [
+      "status_message",
+      "submission_view",
+      "inspection_form"
+    ]
+  },
+  "states": {
+    "PENDING_USER": {
+      "actions": [
+        {
+          "command": "submit"
+        }
+      ],
+      "order": {
+        "$ref": "#/layouts/1"
+      }
+    },
+    "QUEUED_EXTERNALLY": {
+      "order": {
+        "$ref": "#/layouts/1"
+      }
+    },
+    "COMPLETED": {
+      "order": {
+        "$ref": "#/layouts/1"
+      }
+    }
+  }
+}

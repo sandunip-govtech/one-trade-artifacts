@@ -1,0 +1,89 @@
+{
+  "id": "dea-cinnamon-application-flow",
+  "name": "Apply for DEA Cinnamon Export Quality Certificate",
+  "nodes": [
+    {
+      "id": "start",
+      "type": "START"
+    },
+    {
+      "id": "applicant_submission",
+      "type": "TASK",
+      "task_template_id": "dea-cinnamon-application--user-input",
+      "input_mapping": {
+        "exporter_name?": "userform.exporter_name",
+        "dea_registration_number?": "userform.dea_registration_number",
+        "rejection_reason?": "rejection_reason",
+        "inspection_feedback?": "inspection_feedback",
+        "userform?": "userform"
+      },
+      "output_mapping": {
+        "exporter_name": "userform.exporter_name",
+        "exporter_email": "userform.exporter_email",
+        "dea_registration_number": "userform.dea_registration_number",
+        "destination_country": "userform.destination_country",
+        "expected_export_date": "userform.expected_export_date",
+        "ceylon_cinnamon_gi": "userform.ceylon_cinnamon_gi",
+        "edb_gi_authorisation?!": "userform.edb_gi_authorisation",
+        "lots": "userform.lots",
+        "proforma_invoice": "userform.proforma_invoice",
+        "packing_list": "userform.packing_list",
+        "remarks?!": "userform.remarks"
+      }
+    },
+    {
+      "id": "dea_review",
+      "type": "TASK",
+      "task_template_id": "dea-cinnamon-application--dea-review",
+      "input_mapping": {
+        "rejection_reason?": "rejection_reason",
+        "userform?": "userform",
+        "userform": "submission",
+        "agency_token?": "replyToken"
+      },
+      "output_mapping": {
+        "review_outcome": "reviewerform.review_outcome",
+        "comment?": "rejection_reason",
+        "callbackToken?": "agency_token"
+      }
+    },
+    {
+      "id": "review_gateway",
+      "type": "GATEWAY",
+      "gateway_type": "EXCLUSIVE_SPLIT"
+    },
+    {
+      "id": "end",
+      "type": "END"
+    }
+  ],
+  "edges": [
+    {
+      "id": "e1",
+      "source_id": "start",
+      "target_id": "applicant_submission"
+    },
+    {
+      "id": "e2",
+      "source_id": "applicant_submission",
+      "target_id": "dea_review"
+    },
+    {
+      "id": "e3",
+      "source_id": "dea_review",
+      "target_id": "review_gateway"
+    },
+    {
+      "id": "e_needs_info",
+      "source_id": "review_gateway",
+      "target_id": "applicant_submission",
+      "condition": "reviewerform.review_outcome == 'needs_more_info'"
+    },
+    {
+      "id": "e_approve",
+      "source_id": "review_gateway",
+      "target_id": "end",
+      "condition": "reviewerform.review_outcome == 'approve'"
+    }
+  ]
+}

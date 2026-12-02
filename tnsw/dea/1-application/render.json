@@ -1,0 +1,124 @@
+{
+  "id": "dea-cinnamon-application-flow:render",
+  "type": "APPLICATION",
+  "title": "[DEA] Submit Cinnamon Export Application",
+  "files": [
+    "submission.edb_gi_authorisation",
+    "submission.proforma_invoice",
+    "submission.packing_list",
+    "userform.edb_gi_authorisation",
+    "userform.proforma_invoice",
+    "userform.packing_list"
+  ],
+  "sections": {
+    "approval_message": {
+      "templateId": "dea-cinnamon-application--approved-message",
+      "title": "Review Status",
+      "projector": "MARKDOWN",
+      "visibleWhen": {
+        "states": [
+          "COMPLETED"
+        ]
+      }
+    },
+    "status_message": {
+      "templateId": "dea-cinnamon-application--submitted-message",
+      "title": "Submission Status",
+      "projector": "MARKDOWN",
+      "visibleWhen": {
+        "states": [
+          "QUEUED_EXTERNALLY"
+        ]
+      }
+    },
+    "feedback": {
+      "templateId": "dea-cinnamon-application--feedback",
+      "title": "DEA Officer Feedback",
+      "projector": "MARKDOWN",
+      "dataKey": "rejection_reason",
+      "visibleWhen": {
+        "states": [
+          "PENDING_USER"
+        ],
+        "requireDataKey": "rejection_reason"
+      }
+    },
+    "inspection_feedback": {
+      "templateId": "dea-cinnamon-application--inspection-feedback",
+      "title": "DEA Inspection Remarks",
+      "projector": "MARKDOWN",
+      "dataKey": "inspection_feedback",
+      "visibleWhen": {
+        "states": [
+          "PENDING_USER"
+        ],
+        "requireDataKey": "inspection_feedback"
+      }
+    },
+    "review_history": {
+      "templateId": "dea-cinnamon-application--previous-feedback",
+      "title": "Review History",
+      "projector": "MARKDOWN",
+      "dataKey": "rejection_reason",
+      "visibleWhen": {
+        "states": [
+          "QUEUED_EXTERNALLY"
+        ],
+        "requireDataKey": "rejection_reason"
+      }
+    },
+    "user_form": {
+      "templateId": "dea-cinnamon-application--user-form",
+      "title": "DEA Cinnamon Export Quality Certificate Application",
+      "projector": "FORM",
+      "dataKey": "userform",
+      "handles": [
+        {
+          "command": "save_as_draft",
+          "label": "Save as Draft",
+          "element": "draft_action"
+        },
+        {
+          "command": "submit",
+          "label": "Submit Application",
+          "element": "primary_action"
+        }
+      ]
+    }
+  },
+  "layouts": {
+    "1": [
+      "approval_message",
+      "status_message",
+      "feedback",
+      "inspection_feedback",
+      "review_history",
+      "user_form"
+    ]
+  },
+  "states": {
+    "PENDING_USER": {
+      "actions": [
+        {
+          "command": "submit"
+        },
+        {
+          "command": "save_as_draft"
+        }
+      ],
+      "order": {
+        "$ref": "#/layouts/1"
+      }
+    },
+    "QUEUED_EXTERNALLY": {
+      "order": {
+        "$ref": "#/layouts/1"
+      }
+    },
+    "COMPLETED": {
+      "order": {
+        "$ref": "#/layouts/1"
+      }
+    }
+  }
+}

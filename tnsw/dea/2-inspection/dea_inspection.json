@@ -1,0 +1,19 @@
+{
+  "id": "dea-cinnamon-inspection--dea-inspection",
+  "task_type": "EXTERNAL_REVIEW",
+  "output_namespace": "inspectionform",
+  "plugin_properties": {
+    "service_id": "dea",
+    "path": "/api/v1/internal/cases/{caseId}/flows",
+    "service_workflow_id": "dea_quality_inspection"
+  },
+  "extensions": [
+    {
+      "id": "authz",
+      "phase": "PRE_RESUME",
+      "properties": {
+        "QUEUED_EXTERNALLY": { "approve": ["dea"], "needs_more_info": ["dea"] }
+      }
+    }
+  ]
+}

@@ -1,0 +1,4 @@
+{
+  "id": "dea-application-review--previous-review",
+  "template": "{{if .}}\n### Previous Review\n\nYou asked the exporter for more information. This is their resubmission.\n\n> **Your comments**: {{.}}\n{{end}}"
+}

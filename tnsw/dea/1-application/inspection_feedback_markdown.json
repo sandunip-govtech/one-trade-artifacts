@@ -1,0 +1,4 @@
+{
+  "id": "dea-cinnamon-application--inspection-feedback",
+  "template": "### DEA Inspection Remarks\n\nThe DEA quality inspection did not pass. Please address the inspector's remarks, update your application, then resubmit:\n\n> {{.}}"
+}

@@ -1,0 +1,124 @@
+{
+  "artifacts": [
+    {
+      "id": "dea_application_review",
+      "kind": "workflow",
+      "version": "",
+      "path": "dea_application_review/workflow.json"
+    },
+    {
+      "id": "dea-application-review--review",
+      "kind": "task_template",
+      "version": "",
+      "path": "dea_application_review/task_template.json"
+    },
+    {
+      "id": "dea-application-review--review-workflow",
+      "kind": "workflow",
+      "version": "",
+      "path": "dea_application_review/review_workflow.json"
+    },
+    {
+      "id": "dea-application-review--review:render",
+      "kind": "generic_template",
+      "version": "",
+      "path": "dea_application_review/render.json"
+    },
+    {
+      "id": "dea-application-review--officer-review",
+      "kind": "subtask_template",
+      "version": "",
+      "path": "dea_application_review/officer_review.json"
+    },
+    {
+      "id": "dea-application-review--officer-form",
+      "kind": "generic_template",
+      "version": "",
+      "path": "dea_application_review/officer_review_jsonform.json"
+    },
+    {
+      "id": "dea-application-review--request-info",
+      "kind": "subtask_template",
+      "version": "",
+      "path": "dea_application_review/request_info.json"
+    },
+    {
+      "id": "dea-application-review--notify-decision",
+      "kind": "subtask_template",
+      "version": "",
+      "path": "dea_application_review/notify_decision.json"
+    },
+    {
+      "id": "dea-application-review--previous-review",
+      "kind": "generic_template",
+      "version": "",
+      "path": "dea_application_review/previous_review_markdown.json"
+    },
+    {
+      "id": "dea-application-review--awaiting-resubmission",
+      "kind": "generic_template",
+      "version": "",
+      "path": "dea_application_review/awaiting_resubmission_markdown.json"
+    },
+    {
+      "id": "dea-application-review--submission-view",
+      "kind": "generic_template",
+      "version": "",
+      "path": "dea_application_review/submission_view_markdown.json"
+    },
+    {
+      "id": "dea-cinnamon-application--user-form",
+      "kind": "generic_template",
+      "version": "",
+      "path": "dea_application_review/userinput_jsonform.json"
+    },
+    {
+      "id": "dea_quality_inspection",
+      "kind": "workflow",
+      "version": "",
+      "path": "dea_quality_inspection/workflow.json"
+    },
+    {
+      "id": "dea-quality-inspection--inspection",
+      "kind": "task_template",
+      "version": "",
+      "path": "dea_quality_inspection/task_template.json"
+    },
+    {
+      "id": "dea-quality-inspection--inspection-workflow",
+      "kind": "workflow",
+      "version": "",
+      "path": "dea_quality_inspection/review_workflow.json"
+    },
+    {
+      "id": "dea-quality-inspection--inspection:render",
+      "kind": "generic_template",
+      "version": "",
+      "path": "dea_quality_inspection/render.json"
+    },
+    {
+      "id": "dea-quality-inspection--officer-inspection",
+      "kind": "subtask_template",
+      "version": "",
+      "path": "dea_quality_inspection/officer_inspection.json"
+    },
+    {
+      "id": "dea-quality-inspection--officer-form",
+      "kind": "generic_template",
+      "version": "",
+      "path": "dea_quality_inspection/officer_inspection_jsonform.json"
+    },
+    {
+      "id": "dea-quality-inspection--notify-decision",
+      "kind": "subtask_template",
+      "version": "",
+      "path": "dea_quality_inspection/notify_decision.json"
+    },
+    {
+      "id": "dea-quality-inspection--result-sent",
+      "kind": "generic_template",
+      "version": "",
+      "path": "dea_quality_inspection/result_sent_markdown.json"
+    }
+  ]
+}

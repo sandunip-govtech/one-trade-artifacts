@@ -4757,6 +4757,114 @@
       "kind": "generic_template",
       "version": "",
       "path": "customs/10-cusdec_cancelled/acknowledge_jsonform.json"
+    },
+    {
+      "id": "dea-cinnamon-application-flow",
+      "kind": "workflow",
+      "version": "",
+      "path": "dea/1-application/workflow.json"
+    },
+    {
+      "id": "dea-cinnamon-application-flow",
+      "kind": "task_template",
+      "version": "",
+      "path": "dea/1-application/task_template.json"
+    },
+    {
+      "id": "dea-cinnamon-application-flow:render",
+      "kind": "generic_template",
+      "version": "",
+      "path": "dea/1-application/render.json"
+    },
+    {
+      "id": "dea-cinnamon-application--user-input",
+      "kind": "subtask_template",
+      "version": "",
+      "path": "dea/1-application/userinput.json"
+    },
+    {
+      "id": "dea-cinnamon-application--user-form",
+      "kind": "generic_template",
+      "version": "",
+      "path": "dea/1-application/userinput_jsonform.json"
+    },
+    {
+      "id": "dea-cinnamon-application--dea-review",
+      "kind": "subtask_template",
+      "version": "",
+      "path": "dea/1-application/dea_review.json"
+    },
+    {
+      "id": "dea-cinnamon-application--feedback",
+      "kind": "generic_template",
+      "version": "",
+      "path": "dea/1-application/feedback_markdown.json"
+    },
+    {
+      "id": "dea-cinnamon-application--previous-feedback",
+      "kind": "generic_template",
+      "version": "",
+      "path": "dea/1-application/previous_feedback_markdown.json"
+    },
+    {
+      "id": "dea-cinnamon-application--submitted-message",
+      "kind": "generic_template",
+      "version": "",
+      "path": "dea/1-application/submitted_message_markdown.json"
+    },
+    {
+      "id": "dea-cinnamon-application--approved-message",
+      "kind": "generic_template",
+      "version": "",
+      "path": "dea/1-application/approved_message_markdown.json"
+    },
+    {
+      "id": "dea-cinnamon-application--inspection-feedback",
+      "kind": "generic_template",
+      "version": "",
+      "path": "dea/1-application/inspection_feedback_markdown.json"
+    },
+    {
+      "id": "dea-cinnamon-inspection-flow",
+      "kind": "workflow",
+      "version": "",
+      "path": "dea/2-inspection/workflow.json"
+    },
+    {
+      "id": "dea-cinnamon-inspection-flow",
+      "kind": "task_template",
+      "version": "",
+      "path": "dea/2-inspection/task_template.json"
+    },
+    {
+      "id": "dea-cinnamon-inspection-flow:render",
+      "kind": "generic_template",
+      "version": "",
+      "path": "dea/2-inspection/render.json"
+    },
+    {
+      "id": "dea-cinnamon-inspection--dea-inspection",
+      "kind": "subtask_template",
+      "version": "",
+      "path": "dea/2-inspection/dea_inspection.json"
+    },
+    {
+      "id": "dea-cinnamon-inspection--waiting",
+      "kind": "generic_template",
+      "version": "",
+      "path": "dea/2-inspection/waiting_markdown.json"
+    },
+    {
+      "id": "dea-cinnamon-inspection--result",
+      "kind": "generic_template",
+      "version": "",
+      "path": "dea/2-inspection/result_markdown.json"
+    },
+    {
+      "id": "dea-cinnamon-export-cert",
+      "kind": "workflow",
+      "version": "",
+      "path": "dea/dea_workflow.json"
     }
   ]
 }

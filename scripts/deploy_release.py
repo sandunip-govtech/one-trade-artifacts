@@ -45,7 +45,7 @@ Examples:
       --endpoint-url https://<account>.r2.cloudflarestorage.com --dry-run
 
   # Deploy every bundle to a local directory without asking, reporting as JSON.
-  for b in cda efc fcau npqs sltb tnsw; do
+  for b in cda dea efc fcau npqs sltb tnsw; do
     scripts/deploy_release.py snapshot.tar.gz "$b" --dest "/tmp/artifacts/$b" --yes --json
   done
 

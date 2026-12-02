@@ -1,0 +1,4 @@
+{
+  "id": "dea-quality-inspection--result-sent",
+  "template": "{{with .reviewform}}{{if eq .inspection_outcome \"approve\"}}The inspection result has been sent to NSW, and quality certificate [`{{.certificate_no}}`](copy:) is issued to the exporter.{{else}}The inspection result has been sent to NSW. The application goes back to the exporter with your remarks.{{end}}{{end}}"
+}

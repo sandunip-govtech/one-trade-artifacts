@@ -1,0 +1,12 @@
+{
+  "id": "dea-quality-inspection--inspection",
+  "type": "APPLICATION",
+  "workflow_id": "dea-quality-inspection--inspection-workflow",
+  "render_config_id": "dea-quality-inspection--inspection:render",
+  "claimable": true,
+  "read": {
+    "roles": [
+      "officer"
+    ]
+  }
+}

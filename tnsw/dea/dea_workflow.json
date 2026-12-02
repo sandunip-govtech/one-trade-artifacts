@@ -1,0 +1,83 @@
+{
+  "id": "dea-cinnamon-export-cert",
+  "name": "DEA Cinnamon Export Quality Certificate",
+  "nodes": [
+    {
+      "id": "start",
+      "type": "START",
+      "name": "Start"
+    },
+    {
+      "id": "dea_1_0_apply",
+      "type": "TASK",
+      "name": "[DEA 1.0] Submit & Review Application",
+      "task_template_id": "dea-cinnamon-application-flow",
+      "lane": "Trader/CHA",
+      "input_mapping": {
+        "_iter.input.company.name?": "exporter_name",
+        "_iter.input.company.data.agencies.dea.registration_number?": "dea_registration_number",
+        "dea.userform?": "userform",
+        "dea.inspection_remarks?": "inspection_feedback"
+      },
+      "output_mapping": {
+        "userform": "dea.userform"
+      }
+    },
+    {
+      "id": "dea_2_0_inspection",
+      "type": "TASK",
+      "name": "[DEA 2.0] Quality Inspection",
+      "task_template_id": "dea-cinnamon-inspection-flow",
+      "lane": "DEA Officer",
+      "input_mapping": {
+        "dea.userform": "userform"
+      },
+      "output_mapping": {
+        "inspectionform.inspection_outcome": "dea.inspection_outcome",
+        "inspectionform.remarks?": "dea.inspection_remarks",
+        "inspectionform.certificate_no?": "dea.certificate_no",
+        "inspectionform.inspection_report?": "dea.inspection_report"
+      }
+    },
+    {
+      "id": "dea_inspection_gateway",
+      "type": "GATEWAY",
+      "gateway_type": "EXCLUSIVE_SPLIT",
+      "name": "Inspection Passed?"
+    },
+    {
+      "id": "end",
+      "type": "END",
+      "name": "Quality Certificate Issued"
+    }
+  ],
+  "edges": [
+    {
+      "id": "e_start_to_apply",
+      "source_id": "start",
+      "target_id": "dea_1_0_apply"
+    },
+    {
+      "id": "e_apply_to_inspection",
+      "source_id": "dea_1_0_apply",
+      "target_id": "dea_2_0_inspection"
+    },
+    {
+      "id": "e_inspection_to_gateway",
+      "source_id": "dea_2_0_inspection",
+      "target_id": "dea_inspection_gateway"
+    },
+    {
+      "id": "e_inspection_approved",
+      "source_id": "dea_inspection_gateway",
+      "target_id": "end",
+      "condition": "dea.inspection_outcome == 'approve'"
+    },
+    {
+      "id": "e_inspection_needs_info",
+      "source_id": "dea_inspection_gateway",
+      "target_id": "dea_1_0_apply",
+      "condition": "dea.inspection_outcome == 'needs_more_info'"
+    }
+  ]
+}
