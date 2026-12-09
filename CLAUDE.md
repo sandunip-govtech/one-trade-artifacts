@@ -8,6 +8,8 @@ by hand and reasoning about it as a workflow spec, not writing/running code.
 ## Agencies
 
 - `cda/` — Coconut Development Authority
+- `dea/` — Department of Export Agriculture, which reviews the cinnamon export application
+  and inspects the lots for the export quality certificate
 - `efc/` — Export Facilitation Center (EFC), which reviews the boat note for the
   `tnsw/customs/` workflow
 - `fcau/` — Food Control Administration Unit
@@ -58,8 +60,8 @@ or read any other meaning into the slug.
 Agencies are migrated to this layout only when they actually need a second process —
 premature nesting for a single-process agency is not the convention. CDA is the only
 agency nested so far, on both sides (`tnsw/cda/` and `cda/`); `tnsw/customs/`,
-`tnsw/fcau/`, `tnsw/npqs/`, `tnsw/slpa/`, `tnsw/sltb/`, `tnsw/trade/` and the other
-`<agency>/` folders remain flat until one of them needs a second process.
+`tnsw/dea/`, `tnsw/fcau/`, `tnsw/npqs/`, `tnsw/slpa/`, `tnsw/sltb/`, `tnsw/trade/` and
+the other `<agency>/` folders remain flat until one of them needs a second process.
 
 The link between the two: a step's `EXTERNAL_REVIEW` subtask template
 (`tnsw/<agency>/<step>/officer_*.json`) names `service_id` + `service_workflow_id`, and
@@ -268,12 +270,12 @@ See `tnsw/fcau/3-2-warehouse_inspection/workflow.json` or
   a new artifact file means also adding an entry to the relevant `manifest.json`. List
   each id, kind and version once per manifest: the registry keeps only the last of two
   such rows, so an edit to the other copy silently does nothing. The two
-  sides are asymmetric: each agency folder (`cda/`, `efc/`, `fcau/`, `npqs/`,
-  `sltb/`) has its own manifest, but
+  sides are asymmetric: each agency folder (`cda/`, `dea/`, `efc/`, `fcau/`,
+  `npqs/`, `sltb/`) has its own manifest, but
   the `tnsw/` side has a single shared `tnsw/manifest.json` covering every agency's step
   artifacts — there is no per-agency manifest under `tnsw/<agency>/`.
 - Every task declares who may act on it and who may read it, in `tnsw/` and in each
-  agency deployment (`cda/`, `efc/`, `fcau/`, `npqs/`, `sltb/`; an
+  agency deployment (`cda/`, `dea/`, `efc/`, `fcau/`, `npqs/`, `sltb/`; an
   agency's own OU owns each case TNSW starts a flow on, in the role its `flows.clients`
   entry names, and the task narrows that). Each step that waits for a caller
   (`USER_INPUT`, `EXTERNAL_REVIEW`, `PAYMENT`) carries an `authz` extension for the one
