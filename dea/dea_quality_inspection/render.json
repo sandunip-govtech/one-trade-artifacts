@@ -1,34 +1,25 @@
 {
   "id": "dea-quality-inspection--inspection:render",
   "type": "APPLICATION",
-  "title": "DEA Cinnamon Quality Inspection",
+  "title": "DEA Cinnamon Quality Decision",
   "files": [
     "submission.edb_gi_authorisation",
     "submission.proforma_invoice",
     "submission.packing_list",
     "reviewform.inspection_report",
-    "payload.payload.inspection_report"
+    "payload.payload.inspection_report",
+    "certificate_document.key",
+    "reviewform.certificate_file",
+    "payload.payload.certificate_file",
+    "application.edb_gi_authorisation",
+    "application.proforma_invoice",
+    "application.packing_list",
+    "inspection.inspection_report",
+    "inspection.certificate_file",
+    "submission.lab.lab_report",
+    "application.lab.lab_report"
   ],
   "sections": {
-    "submission_view": {
-      "templateId": "dea-cinnamon-application--user-form",
-      "title": "Approved Application",
-      "projector": "FORM",
-      "dataKey": "submission"
-    },
-    "inspection_form": {
-      "templateId": "dea-quality-inspection--officer-form",
-      "title": "Quality Inspection",
-      "projector": "FORM",
-      "dataKey": "reviewform",
-      "handles": [
-        {
-          "command": "submit",
-          "label": "Submit Inspection Result",
-          "element": "primary_action"
-        }
-      ]
-    },
     "status_message": {
       "templateId": "dea-quality-inspection--result-sent",
       "title": "Inspection Status",
@@ -40,13 +31,54 @@
         ],
         "requireDataKey": "reviewform"
       }
+    },
+    "submission_view": {
+      "templateId": "dea-cinnamon-application--user-form",
+      "title": "Approved Application",
+      "projector": "FORM",
+      "dataKey": "submission"
+    },
+    "sample_summary": {
+      "templateId": "dea-sample-collection--sample-summary",
+      "title": "Inspection Sample",
+      "projector": "MARKDOWN",
+      "dataKey": "sample",
+      "visibleWhen": {
+        "states": [
+          "PENDING_USER",
+          "QUEUED_EXTERNALLY",
+          "COMPLETED"
+        ],
+        "requireDataKey": "sample"
+      }
+    },
+    "inspection_form": {
+      "templateId": "dea-quality-inspection--officer-form",
+      "title": "Quality Decision",
+      "projector": "FORM",
+      "dataKey": "reviewform",
+      "handles": [
+        {
+          "command": "submit",
+          "label": "Submit Decision",
+          "element": "primary_action"
+        }
+      ],
+      "visibleWhen": {
+        "states": [
+          "PENDING_USER",
+          "QUEUED_EXTERNALLY",
+          "COMPLETED"
+        ]
+      }
     }
   },
   "layouts": {
     "1": [
       "status_message",
-      "submission_view",
-      "inspection_form"
+      "sample_summary",
+      "inspection_form",
+      "submission_view"
     ]
   },
   "states": {

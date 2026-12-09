@@ -1,17 +1,16 @@
 {
-  "id": "dea-cinnamon-inspection-flow:render",
+  "id": "dea-cinnamon-lot-inspection-flow:render",
   "type": "APPLICATION",
-  "title": "[DEA] Cinnamon Quality Inspection",
+  "title": "[DEA] Cinnamon Lot Inspection",
   "files": [
     "submission.edb_gi_authorisation",
     "submission.proforma_invoice",
-    "submission.packing_list",
-    "inspectionform.inspection_report"
+    "submission.packing_list"
   ],
   "sections": {
     "waiting_message": {
-      "templateId": "dea-cinnamon-inspection--waiting",
-      "title": "Inspection Status",
+      "templateId": "dea-cinnamon-lot-inspection--waiting",
+      "title": "Status",
       "projector": "MARKDOWN",
       "visibleWhen": {
         "states": [
@@ -20,13 +19,14 @@
       }
     },
     "result_message": {
-      "templateId": "dea-cinnamon-inspection--result",
-      "title": "Inspection Result",
+      "templateId": "dea-cinnamon-lot-inspection--result",
+      "title": "Result",
       "projector": "MARKDOWN",
       "visibleWhen": {
         "states": [
           "COMPLETED"
-        ]
+        ],
+        "requireDataKey": "lotform"
       }
     }
   },

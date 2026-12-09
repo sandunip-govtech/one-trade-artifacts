@@ -1,0 +1,4 @@
+{
+  "id": "dea-pay-inspection-fee--not-received",
+  "template": "### Payment not confirmed\n\nThe DEA officer could not confirm your payment. Pay the fee at the DEA counter, quoting your DEA registration number, then notify the officer below.\n\n> **Officer remarks:** {{.payment_remarks}}"
+}

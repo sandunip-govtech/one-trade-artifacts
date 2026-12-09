@@ -1,0 +1,85 @@
+{
+  "id": "dea-lab-testing--lab-form",
+  "title": "Lab Results",
+  "schema": {
+    "type": "object",
+    "properties": {
+      "sample_no": {
+        "type": "string",
+        "title": "Sample No.",
+        "readOnly": true,
+        "example": "DEA/SMP/2026/00001"
+      },
+      "moisture_pct": {
+        "type": "number",
+        "title": "Moisture (%)",
+        "description": "At most 14% to issue the certificate.",
+        "minimum": 0,
+        "maximum": 100,
+        "example": 12.5
+      },
+      "volatile_oil_pct": {
+        "type": "number",
+        "title": "Volatile Oil (%)",
+        "description": "At least 1.0% to issue the certificate.",
+        "minimum": 0,
+        "maximum": 100,
+        "example": 1.4
+      },
+      "extraneous_matter_pct": {
+        "type": "number",
+        "title": "Extraneous Matter (%)",
+        "description": "At most 1% to issue the certificate.",
+        "minimum": 0,
+        "maximum": 100,
+        "example": 0.5
+      },
+      "lab_report": {
+        "type": "string",
+        "format": "file",
+        "title": "Lab Report (PDF)",
+        "description": "The signed lab report. The exporter can download it.",
+        "x-file": {
+          "accept": ".pdf"
+        }
+      }
+    },
+    "required": [
+      "sample_no",
+      "moisture_pct",
+      "volatile_oil_pct",
+      "extraneous_matter_pct",
+      "lab_report"
+    ]
+  },
+  "uiSchema": {
+    "type": "VerticalLayout",
+    "elements": [
+      {
+        "type": "Control",
+        "scope": "#/properties/sample_no"
+      },
+      {
+        "type": "HorizontalLayout",
+        "elements": [
+          {
+            "type": "Control",
+            "scope": "#/properties/moisture_pct"
+          },
+          {
+            "type": "Control",
+            "scope": "#/properties/volatile_oil_pct"
+          },
+          {
+            "type": "Control",
+            "scope": "#/properties/extraneous_matter_pct"
+          }
+        ]
+      },
+      {
+        "type": "Control",
+        "scope": "#/properties/lab_report"
+      }
+    ]
+  }
+}

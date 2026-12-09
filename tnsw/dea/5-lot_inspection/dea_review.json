@@ -1,0 +1,23 @@
+{
+  "id": "dea-cinnamon-lot-inspection--dea-review",
+  "task_type": "EXTERNAL_REVIEW",
+  "output_namespace": "lotform",
+  "plugin_properties": {
+    "service_id": "dea",
+    "path": "/api/v1/internal/cases/{caseId}/flows",
+    "service_workflow_id": "dea_lot_inspection"
+  },
+  "extensions": [
+    {
+      "id": "authz",
+      "phase": "PRE_RESUME",
+      "properties": {
+        "QUEUED_EXTERNALLY": {
+          "submit": [
+            "dea"
+          ]
+        }
+      }
+    }
+  ]
+}

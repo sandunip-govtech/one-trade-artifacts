@@ -1,0 +1,12 @@
+{
+  "id": "dea-sample-collection--review",
+  "type": "APPLICATION",
+  "workflow_id": "dea-sample-collection--review-workflow",
+  "render_config_id": "dea-sample-collection--review:render",
+  "claimable": true,
+  "read": {
+    "roles": [
+      "officer"
+    ]
+  }
+}

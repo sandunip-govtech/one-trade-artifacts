@@ -1,6 +1,6 @@
 {
   "id": "dea-quality-inspection--inspection-workflow",
-  "name": "DEA Cinnamon Quality Inspection — Officer Inspection",
+  "name": "DEA Cinnamon Quality Decision — Officer Decision",
   "nodes": [
     {
       "id": "start",
@@ -11,18 +11,55 @@
       "type": "TASK",
       "task_template_id": "dea-quality-inspection--officer-inspection",
       "input_mapping": {
-        "submission?": "submission"
+        "submission?": "submission",
+        "submission.sample?": "sample",
+        "submission.sample.sample_no": "reviewform.sample_no",
+        "submission.lab.moisture_pct": "reviewform.moisture_pct",
+        "submission.lab.volatile_oil_pct": "reviewform.volatile_oil_pct",
+        "submission.lab.extraneous_matter_pct": "reviewform.extraneous_matter_pct",
+        "submission.lab.lab_report": "reviewform.inspection_report",
+        "submission.inspection.inspection_date": "reviewform.inspection_date",
+        "submission.inspection.grades_confirmed": "reviewform.grades_confirmed",
+        "submission.inspection.observations?": "reviewform.inspection_observations"
       },
       "output_mapping": {
+        "sample_no": "reviewform.sample_no",
         "inspection_date": "reviewform.inspection_date",
         "moisture_pct": "reviewform.moisture_pct",
         "volatile_oil_pct": "reviewform.volatile_oil_pct",
         "extraneous_matter_pct": "reviewform.extraneous_matter_pct",
         "grades_confirmed": "reviewform.grades_confirmed",
+        "inspection_observations?": "reviewform.inspection_observations",
         "inspection_report": "reviewform.inspection_report",
         "inspection_outcome": "reviewform.inspection_outcome",
-        "certificate_no?": "reviewform.certificate_no",
         "remarks?": "reviewform.remarks"
+      }
+    },
+    {
+      "id": "outcome_gateway",
+      "type": "GATEWAY",
+      "gateway_type": "EXCLUSIVE_SPLIT"
+    },
+    {
+      "id": "generate_certificate_no",
+      "type": "TASK",
+      "task_template_id": "dea-quality-inspection--generate-certificate-no",
+      "input_mapping": {},
+      "output_mapping": {
+        "refid.certificate_no": "reviewform.certificate_no"
+      }
+    },
+    {
+      "id": "generate_certificate",
+      "type": "TASK",
+      "task_template_id": "dea-quality-inspection--generate-certificate",
+      "input_mapping": {
+        "submission": "application",
+        "reviewform": "inspection",
+        "submission.sample?": "sample"
+      },
+      "output_mapping": {
+        "certificate_document.key": "reviewform.certificate_file"
       }
     },
     {
@@ -35,7 +72,8 @@
         "submission?": "submission",
         "taskId": "taskId",
         "reviewform.inspection_outcome": "payload.command",
-        "reviewform": "payload.payload"
+        "reviewform": "payload.payload",
+        "submission.sample?": "sample"
       }
     },
     {
@@ -52,6 +90,28 @@
     {
       "id": "e2",
       "source_id": "officer_inspection",
+      "target_id": "outcome_gateway"
+    },
+    {
+      "id": "e_approve",
+      "source_id": "outcome_gateway",
+      "target_id": "generate_certificate_no",
+      "condition": "reviewform.inspection_outcome == 'approve'"
+    },
+    {
+      "id": "e_needs_info",
+      "source_id": "outcome_gateway",
+      "target_id": "notify_decision",
+      "condition": "reviewform.inspection_outcome == 'needs_more_info'"
+    },
+    {
+      "id": "e_number_to_certificate",
+      "source_id": "generate_certificate_no",
+      "target_id": "generate_certificate"
+    },
+    {
+      "id": "e_certificate_to_notify",
+      "source_id": "generate_certificate",
       "target_id": "notify_decision"
     },
     {

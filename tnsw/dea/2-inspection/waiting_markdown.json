@@ -1,4 +1,0 @@
-{
-  "id": "dea-cinnamon-inspection--waiting",
-  "template": "### Quality Inspection in Progress\n\nDEA is inspecting your cinnamon lots for the export quality certificate.\n\n{{with .submission}}* **DEA Registration No.**: [`{{.dea_registration_number}}`](copy:)\n* **Lots**: {{len .lots}}\n{{end}}* **Status**: Awaiting DEA inspection\n* **Next Action**: No action required. You will be notified when the results are available."
-}

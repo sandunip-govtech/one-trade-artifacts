@@ -1,0 +1,14 @@
+{
+  "id": "dea-quality-inspection--generate-certificate-no",
+  "task_type": "REFID_GENERATOR",
+  "output_namespace": "refid",
+  "plugin_properties": {
+    "ids": [
+      {
+        "path": "/certificate_no",
+        "issuer": "DEA",
+        "id_type": "quality_certificate_no"
+      }
+    ]
+  }
+}

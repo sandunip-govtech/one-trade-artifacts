@@ -1,0 +1,4 @@
+{
+  "id": "dea-pay-inspection-fee--awaiting-officer",
+  "template": "{{if .submission.payment_slip}}### Waiting for the officer to verify your receipt\n\nYour payment receipt has been submitted. A DEA officer will verify it.\n\n**Receipt File**: [View Uploaded Receipt](files:{{.submission.payment_slip}}){{else}}### Waiting for the officer to confirm your payment\n\nPay the Inspection Fee directly to the DEA, quoting your DEA registration number. A DEA officer will confirm the payment once it is received.{{end}}\n\n* **Amount**: 2500.00 LKR\n\nThis page will update automatically once the officer has reviewed the payment."
+}

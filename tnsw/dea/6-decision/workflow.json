@@ -12,16 +12,21 @@
       "name": "DEA Quality Inspection",
       "task_template_id": "dea-cinnamon-inspection--dea-inspection",
       "input_mapping": {
-        "userform": "submission"
+        "userform": "submission",
+        "sample": "submission.sample",
+        "lab": "submission.lab",
+        "lot_inspection": "submission.inspection"
       },
       "output_mapping": {
         "inspection_outcome": "inspectionform.inspection_outcome",
+        "sample_no?": "inspectionform.sample_no",
         "inspection_date": "inspectionform.inspection_date",
         "grades_confirmed": "inspectionform.grades_confirmed",
         "moisture_pct": "inspectionform.moisture_pct",
         "volatile_oil_pct": "inspectionform.volatile_oil_pct",
         "extraneous_matter_pct": "inspectionform.extraneous_matter_pct",
         "certificate_no?": "inspectionform.certificate_no",
+        "certificate_file?": "inspectionform.certificate_file",
         "remarks?": "inspectionform.remarks",
         "inspection_report": "inspectionform.inspection_report"
       }

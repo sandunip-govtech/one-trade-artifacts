@@ -1,0 +1,76 @@
+{
+  "id": "dea-sample-collection--review-workflow",
+  "name": "DEA Cinnamon Sample Collection — Officer Record",
+  "nodes": [
+    {
+      "id": "start",
+      "type": "START"
+    },
+    {
+      "id": "generate_sample_no",
+      "type": "TASK",
+      "task_template_id": "dea-sample-collection--generate-sample-no",
+      "input_mapping": {},
+      "output_mapping": {
+        "refid.sample_no": "reviewform.sample_no"
+      }
+    },
+    {
+      "id": "record_sample",
+      "type": "TASK",
+      "task_template_id": "dea-sample-collection--record-sample",
+      "input_mapping": {
+        "submission?": "submission",
+        "reviewform.sample_no": "reviewform.sample_no",
+        "submission.lots": "reviewform.lots"
+      },
+      "output_mapping": {
+        "__command": "command",
+        "sample_no": "reviewform.sample_no",
+        "date_drawn": "reviewform.date_drawn",
+        "lots": "reviewform.lots",
+        "seal_no": "reviewform.seal_no",
+        "drawn_by": "reviewform.drawn_by"
+      }
+    },
+    {
+      "id": "notify_decision",
+      "type": "TASK",
+      "task_template_id": "dea-sample-collection--notify-decision",
+      "input_mapping": {
+        "callbackToken": "callbackToken",
+        "reviewform?": "reviewform",
+        "submission?": "submission",
+        "taskId": "taskId",
+        "command": "payload.command",
+        "reviewform": "payload.payload"
+      }
+    },
+    {
+      "id": "end",
+      "type": "END"
+    }
+  ],
+  "edges": [
+    {
+      "id": "e1",
+      "source_id": "start",
+      "target_id": "generate_sample_no"
+    },
+    {
+      "id": "e2",
+      "source_id": "generate_sample_no",
+      "target_id": "record_sample"
+    },
+    {
+      "id": "e3",
+      "source_id": "record_sample",
+      "target_id": "notify_decision"
+    },
+    {
+      "id": "e4",
+      "source_id": "notify_decision",
+      "target_id": "end"
+    }
+  ]
+}

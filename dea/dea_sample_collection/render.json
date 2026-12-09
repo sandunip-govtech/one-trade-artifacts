@@ -1,0 +1,72 @@
+{
+  "id": "dea-sample-collection--review:render",
+  "type": "APPLICATION",
+  "title": "DEA Cinnamon Sample Collection",
+  "files": [
+    "submission.edb_gi_authorisation",
+    "submission.proforma_invoice",
+    "submission.packing_list"
+  ],
+  "sections": {
+    "status_message": {
+      "templateId": "dea-sample-collection--sent",
+      "title": "Status",
+      "projector": "MARKDOWN",
+      "visibleWhen": {
+        "states": [
+          "QUEUED_EXTERNALLY",
+          "COMPLETED"
+        ],
+        "requireDataKey": "reviewform"
+      }
+    },
+    "review_form": {
+      "templateId": "dea-sample-collection--sample-form",
+      "title": "Sample Collection",
+      "projector": "FORM",
+      "dataKey": "reviewform",
+      "handles": [
+        {
+          "command": "submit",
+          "label": "Record Sample",
+          "element": "primary_action"
+        }
+      ]
+    },
+    "submission_view": {
+      "templateId": "dea-cinnamon-application--user-form",
+      "title": "Approved Application",
+      "projector": "FORM",
+      "dataKey": "submission"
+    }
+  },
+  "layouts": {
+    "1": [
+      "status_message",
+      "review_form",
+      "submission_view"
+    ]
+  },
+  "states": {
+    "PENDING_USER": {
+      "actions": [
+        {
+          "command": "submit"
+        }
+      ],
+      "order": {
+        "$ref": "#/layouts/1"
+      }
+    },
+    "QUEUED_EXTERNALLY": {
+      "order": {
+        "$ref": "#/layouts/1"
+      }
+    },
+    "COMPLETED": {
+      "order": {
+        "$ref": "#/layouts/1"
+      }
+    }
+  }
+}

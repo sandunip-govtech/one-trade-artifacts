@@ -24,19 +24,87 @@
       }
     },
     {
-      "id": "dea_2_0_inspection",
+      "id": "dea_fee_gateway",
+      "type": "GATEWAY",
+      "gateway_type": "EXCLUSIVE_SPLIT",
+      "name": "Inspection Fee Paid?"
+    },
+    {
+      "id": "dea_2_0_pay_fee",
       "type": "TASK",
-      "name": "[DEA 2.0] Quality Inspection",
-      "task_template_id": "dea-cinnamon-inspection-flow",
+      "name": "[DEA 2.0] Pay Inspection Fee",
+      "task_template_id": "dea-pay-inspection-fee-flow",
+      "lane": "Trader/CHA",
+      "input_mapping": {},
+      "output_mapping": {
+        "payment_status": "dea.payment_status"
+      }
+    },
+    {
+      "id": "dea_fee_result_gateway",
+      "type": "GATEWAY",
+      "gateway_type": "EXCLUSIVE_SPLIT",
+      "name": "Payment Successful?"
+    },
+    {
+      "id": "dea_3_0_sample_collection",
+      "type": "TASK",
+      "name": "[DEA 3.0] Sample Collection",
+      "task_template_id": "dea-cinnamon-sample-flow",
       "lane": "DEA Officer",
       "input_mapping": {
         "dea.userform": "userform"
       },
       "output_mapping": {
+        "sample": "dea.sample"
+      }
+    },
+    {
+      "id": "dea_4_0_lab_testing",
+      "type": "TASK",
+      "name": "[DEA 4.0] Lab Testing",
+      "task_template_id": "dea-cinnamon-lab-flow",
+      "lane": "DEA Officer",
+      "input_mapping": {
+        "dea.userform": "userform",
+        "dea.sample": "sample"
+      },
+      "output_mapping": {
+        "lab": "dea.lab"
+      }
+    },
+    {
+      "id": "dea_5_0_lot_inspection",
+      "type": "TASK",
+      "name": "[DEA 5.0] Lot Inspection",
+      "task_template_id": "dea-cinnamon-lot-inspection-flow",
+      "lane": "DEA Officer",
+      "input_mapping": {
+        "dea.userform": "userform",
+        "dea.sample": "sample"
+      },
+      "output_mapping": {
+        "lot_inspection": "dea.lot_inspection"
+      }
+    },
+    {
+      "id": "dea_6_0_decision",
+      "type": "TASK",
+      "name": "[DEA 6.0] Quality Decision",
+      "task_template_id": "dea-cinnamon-inspection-flow",
+      "lane": "DEA Officer",
+      "input_mapping": {
+        "dea.userform": "userform",
+        "dea.sample": "sample",
+        "dea.lab": "lab",
+        "dea.lot_inspection": "lot_inspection"
+      },
+      "output_mapping": {
         "inspectionform.inspection_outcome": "dea.inspection_outcome",
         "inspectionform.remarks?": "dea.inspection_remarks",
         "inspectionform.certificate_no?": "dea.certificate_no",
-        "inspectionform.inspection_report?": "dea.inspection_report"
+        "inspectionform.inspection_report?": "dea.inspection_report",
+        "inspectionform.certificate_file?": "dea.certificate_file"
       }
     },
     {
@@ -58,13 +126,57 @@
       "target_id": "dea_1_0_apply"
     },
     {
-      "id": "e_apply_to_inspection",
+      "id": "e_apply_to_fee_gateway",
       "source_id": "dea_1_0_apply",
-      "target_id": "dea_2_0_inspection"
+      "target_id": "dea_fee_gateway"
+    },
+    {
+      "id": "e_fee_already_paid",
+      "source_id": "dea_fee_gateway",
+      "target_id": "dea_3_0_sample_collection",
+      "condition": "dea.payment_status == 'success'"
+    },
+    {
+      "id": "e_fee_required",
+      "source_id": "dea_fee_gateway",
+      "target_id": "dea_2_0_pay_fee",
+      "condition": "dea.payment_status != 'success'"
+    },
+    {
+      "id": "e_pay_to_result_gateway",
+      "source_id": "dea_2_0_pay_fee",
+      "target_id": "dea_fee_result_gateway"
+    },
+    {
+      "id": "e_fee_paid",
+      "source_id": "dea_fee_result_gateway",
+      "target_id": "dea_3_0_sample_collection",
+      "condition": "dea.payment_status == 'success'"
+    },
+    {
+      "id": "e_sample_to_lab",
+      "source_id": "dea_3_0_sample_collection",
+      "target_id": "dea_4_0_lab_testing"
+    },
+    {
+      "id": "e_lab_to_lot_inspection",
+      "source_id": "dea_4_0_lab_testing",
+      "target_id": "dea_5_0_lot_inspection"
+    },
+    {
+      "id": "e_lot_inspection_to_decision",
+      "source_id": "dea_5_0_lot_inspection",
+      "target_id": "dea_6_0_decision"
+    },
+    {
+      "id": "e_fee_pay_again",
+      "source_id": "dea_fee_result_gateway",
+      "target_id": "dea_2_0_pay_fee",
+      "condition": "dea.payment_status != 'success'"
     },
     {
       "id": "e_inspection_to_gateway",
-      "source_id": "dea_2_0_inspection",
+      "source_id": "dea_6_0_decision",
       "target_id": "dea_inspection_gateway"
     },
     {

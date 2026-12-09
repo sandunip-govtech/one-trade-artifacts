@@ -97,6 +97,18 @@
       "path": "dea_quality_inspection/render.json"
     },
     {
+      "id": "dea-quality-certificate--html",
+      "kind": "html_template",
+      "version": "",
+      "path": "dea_quality_inspection/quality_certificate.gohtml"
+    },
+    {
+      "id": "dea-quality-inspection--generate-certificate",
+      "kind": "subtask_template",
+      "version": "",
+      "path": "dea_quality_inspection/generate_certificate.json"
+    },
+    {
       "id": "dea-quality-inspection--officer-inspection",
       "kind": "subtask_template",
       "version": "",
@@ -115,10 +127,322 @@
       "path": "dea_quality_inspection/notify_decision.json"
     },
     {
+      "id": "dea-quality-inspection--generate-certificate-no",
+      "kind": "subtask_template",
+      "version": "",
+      "path": "dea_quality_inspection/generate_certificate_no.json"
+    },
+    {
       "id": "dea-quality-inspection--result-sent",
       "kind": "generic_template",
       "version": "",
       "path": "dea_quality_inspection/result_sent_markdown.json"
+    },
+    {
+      "id": "dea_inspection_fee_review_receipt",
+      "kind": "workflow",
+      "version": "",
+      "path": "dea_inspection_fee_review_receipt/workflow.json"
+    },
+    {
+      "id": "dea-inspection-fee-review-receipt--review",
+      "kind": "task_template",
+      "version": "",
+      "path": "dea_inspection_fee_review_receipt/task_template.json"
+    },
+    {
+      "id": "dea-inspection-fee-review-receipt--review-workflow",
+      "kind": "workflow",
+      "version": "",
+      "path": "dea_inspection_fee_review_receipt/review_workflow.json"
+    },
+    {
+      "id": "dea-inspection-fee-review-receipt--review:render",
+      "kind": "generic_template",
+      "version": "",
+      "path": "dea_inspection_fee_review_receipt/render.json"
+    },
+    {
+      "id": "dea-inspection-fee-review-receipt--notify-decision",
+      "kind": "subtask_template",
+      "version": "",
+      "path": "dea_inspection_fee_review_receipt/notify_decision.json"
+    },
+    {
+      "id": "dea-inspection-fee-review-receipt--officer-review",
+      "kind": "subtask_template",
+      "version": "",
+      "path": "dea_inspection_fee_review_receipt/officer_review.json"
+    },
+    {
+      "id": "dea-inspection-fee-review-receipt--request-info",
+      "kind": "subtask_template",
+      "version": "",
+      "path": "dea_inspection_fee_review_receipt/request_info.json"
+    },
+    {
+      "id": "dea-inspection-fee-review-receipt--previous-review",
+      "kind": "generic_template",
+      "version": "",
+      "path": "dea_inspection_fee_review_receipt/previous_review_markdown.json"
+    },
+    {
+      "id": "dea-inspection-fee-review-receipt--payment-details",
+      "kind": "generic_template",
+      "version": "",
+      "path": "dea_inspection_fee_review_receipt/payment_details_markdown.json"
+    },
+    {
+      "id": "dea-inspection-fee-review-receipt--awaiting-resubmission",
+      "kind": "generic_template",
+      "version": "",
+      "path": "dea_inspection_fee_review_receipt/awaiting_resubmission_markdown.json"
+    },
+    {
+      "id": "dea-inspection-fee-review-receipt--submission-view",
+      "kind": "generic_template",
+      "version": "",
+      "path": "dea_inspection_fee_review_receipt/submission_view_markdown.json"
+    },
+    {
+      "id": "dea-pay-inspection-fee--review-form",
+      "kind": "generic_template",
+      "version": "",
+      "path": "dea_inspection_fee_review_receipt/officer_review_jsonform.json"
+    },
+    {
+      "id": "dea-pay-inspection-fee--upload-form",
+      "kind": "generic_template",
+      "version": "",
+      "path": "dea_inspection_fee_review_receipt/userinput_jsonform.json"
+    },
+    {
+      "id": "dea_inspection_fee_confirm",
+      "kind": "workflow",
+      "version": "",
+      "path": "dea_inspection_fee_confirm/workflow.json"
+    },
+    {
+      "id": "dea-inspection-fee-confirm--review",
+      "kind": "task_template",
+      "version": "",
+      "path": "dea_inspection_fee_confirm/task_template.json"
+    },
+    {
+      "id": "dea-inspection-fee-confirm--review-workflow",
+      "kind": "workflow",
+      "version": "",
+      "path": "dea_inspection_fee_confirm/review_workflow.json"
+    },
+    {
+      "id": "dea-inspection-fee-confirm--review:render",
+      "kind": "generic_template",
+      "version": "",
+      "path": "dea_inspection_fee_confirm/render.json"
+    },
+    {
+      "id": "dea-inspection-fee-confirm--notify-decision",
+      "kind": "subtask_template",
+      "version": "",
+      "path": "dea_inspection_fee_confirm/notify_decision.json"
+    },
+    {
+      "id": "dea-inspection-fee-confirm--officer-review",
+      "kind": "subtask_template",
+      "version": "",
+      "path": "dea_inspection_fee_confirm/officer_review.json"
+    },
+    {
+      "id": "dea-inspection-fee-confirm--payment-details",
+      "kind": "generic_template",
+      "version": "",
+      "path": "dea_inspection_fee_confirm/payment_details_markdown.json"
+    },
+    {
+      "id": "dea-inspection-fee-confirm--submission-view",
+      "kind": "generic_template",
+      "version": "",
+      "path": "dea_inspection_fee_confirm/submission_view_markdown.json"
+    },
+    {
+      "id": "dea-inspection-fee-confirm--request-info",
+      "kind": "subtask_template",
+      "version": "",
+      "path": "dea_inspection_fee_confirm/request_info.json"
+    },
+    {
+      "id": "dea-inspection-fee-confirm--previous-review",
+      "kind": "generic_template",
+      "version": "",
+      "path": "dea_inspection_fee_confirm/previous_review_markdown.json"
+    },
+    {
+      "id": "dea-inspection-fee-confirm--awaiting-resubmission",
+      "kind": "generic_template",
+      "version": "",
+      "path": "dea_inspection_fee_confirm/awaiting_resubmission_markdown.json"
+    },
+    {
+      "id": "dea-pay-inspection-fee--confirm-form",
+      "kind": "generic_template",
+      "version": "",
+      "path": "dea_inspection_fee_confirm/officer_review_jsonform.json"
+    },
+    {
+      "id": "dea-sample-collection--generate-sample-no",
+      "kind": "subtask_template",
+      "version": "",
+      "path": "dea_sample_collection/generate_sample_no.json"
+    },
+    {
+      "id": "dea-sample-collection--notify-decision",
+      "kind": "subtask_template",
+      "version": "",
+      "path": "dea_sample_collection/notify_decision.json"
+    },
+    {
+      "id": "dea-sample-collection--record-sample",
+      "kind": "subtask_template",
+      "version": "",
+      "path": "dea_sample_collection/record_sample.json"
+    },
+    {
+      "id": "dea-sample-collection--sample-form",
+      "kind": "generic_template",
+      "version": "",
+      "path": "dea_sample_collection/record_sample_jsonform.json"
+    },
+    {
+      "id": "dea-sample-collection--review:render",
+      "kind": "generic_template",
+      "version": "",
+      "path": "dea_sample_collection/render.json"
+    },
+    {
+      "id": "dea-sample-collection--review-workflow",
+      "kind": "workflow",
+      "version": "",
+      "path": "dea_sample_collection/review_workflow.json"
+    },
+    {
+      "id": "dea-sample-collection--sample-summary",
+      "kind": "generic_template",
+      "version": "",
+      "path": "dea_sample_collection/sample_summary_markdown.json"
+    },
+    {
+      "id": "dea-sample-collection--sent",
+      "kind": "generic_template",
+      "version": "",
+      "path": "dea_sample_collection/sent_markdown.json"
+    },
+    {
+      "id": "dea-sample-collection--review",
+      "kind": "task_template",
+      "version": "",
+      "path": "dea_sample_collection/task_template.json"
+    },
+    {
+      "id": "dea_sample_collection",
+      "kind": "workflow",
+      "version": "",
+      "path": "dea_sample_collection/workflow.json"
+    },
+    {
+      "id": "dea-lab-testing--lab-results",
+      "kind": "subtask_template",
+      "version": "",
+      "path": "dea_lab_testing/lab_results.json"
+    },
+    {
+      "id": "dea-lab-testing--lab-form",
+      "kind": "generic_template",
+      "version": "",
+      "path": "dea_lab_testing/lab_results_jsonform.json"
+    },
+    {
+      "id": "dea-lab-testing--notify-decision",
+      "kind": "subtask_template",
+      "version": "",
+      "path": "dea_lab_testing/notify_decision.json"
+    },
+    {
+      "id": "dea-lab-testing--review:render",
+      "kind": "generic_template",
+      "version": "",
+      "path": "dea_lab_testing/render.json"
+    },
+    {
+      "id": "dea-lab-testing--review-workflow",
+      "kind": "workflow",
+      "version": "",
+      "path": "dea_lab_testing/review_workflow.json"
+    },
+    {
+      "id": "dea-lab-testing--sent",
+      "kind": "generic_template",
+      "version": "",
+      "path": "dea_lab_testing/sent_markdown.json"
+    },
+    {
+      "id": "dea-lab-testing--review",
+      "kind": "task_template",
+      "version": "",
+      "path": "dea_lab_testing/task_template.json"
+    },
+    {
+      "id": "dea_lab_testing",
+      "kind": "workflow",
+      "version": "",
+      "path": "dea_lab_testing/workflow.json"
+    },
+    {
+      "id": "dea-lot-inspection--inspect-lots",
+      "kind": "subtask_template",
+      "version": "",
+      "path": "dea_lot_inspection/inspect_lots.json"
+    },
+    {
+      "id": "dea-lot-inspection--inspection-form",
+      "kind": "generic_template",
+      "version": "",
+      "path": "dea_lot_inspection/inspect_lots_jsonform.json"
+    },
+    {
+      "id": "dea-lot-inspection--notify-decision",
+      "kind": "subtask_template",
+      "version": "",
+      "path": "dea_lot_inspection/notify_decision.json"
+    },
+    {
+      "id": "dea-lot-inspection--review:render",
+      "kind": "generic_template",
+      "version": "",
+      "path": "dea_lot_inspection/render.json"
+    },
+    {
+      "id": "dea-lot-inspection--review-workflow",
+      "kind": "workflow",
+      "version": "",
+      "path": "dea_lot_inspection/review_workflow.json"
+    },
+    {
+      "id": "dea-lot-inspection--sent",
+      "kind": "generic_template",
+      "version": "",
+      "path": "dea_lot_inspection/sent_markdown.json"
+    },
+    {
+      "id": "dea-lot-inspection--review",
+      "kind": "task_template",
+      "version": "",
+      "path": "dea_lot_inspection/task_template.json"
+    },
+    {
+      "id": "dea_lot_inspection",
+      "kind": "workflow",
+      "version": "",
+      "path": "dea_lot_inspection/workflow.json"
     }
   ]
 }

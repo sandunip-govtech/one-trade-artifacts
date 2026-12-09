@@ -1,0 +1,42 @@
+{
+  "id": "dea-cinnamon-lab-flow",
+  "name": "DEA Lab Testing",
+  "nodes": [
+    {
+      "id": "start",
+      "type": "START"
+    },
+    {
+      "id": "dea_review",
+      "type": "TASK",
+      "name": "DEA Lab Testing",
+      "task_template_id": "dea-cinnamon-lab--dea-review",
+      "input_mapping": {
+        "userform": "submission",
+        "sample": "submission.sample"
+      },
+      "output_mapping": {
+        "moisture_pct": "lab.moisture_pct",
+        "volatile_oil_pct": "lab.volatile_oil_pct",
+        "extraneous_matter_pct": "lab.extraneous_matter_pct",
+        "lab_report": "lab.lab_report"
+      }
+    },
+    {
+      "id": "end",
+      "type": "END"
+    }
+  ],
+  "edges": [
+    {
+      "id": "e_start",
+      "source_id": "start",
+      "target_id": "dea_review"
+    },
+    {
+      "id": "e_end",
+      "source_id": "dea_review",
+      "target_id": "end"
+    }
+  ]
+}

@@ -1,0 +1,23 @@
+{
+  "id": "dea-cinnamon-sample--dea-review",
+  "task_type": "EXTERNAL_REVIEW",
+  "output_namespace": "sampleform",
+  "plugin_properties": {
+    "service_id": "dea",
+    "path": "/api/v1/internal/cases/{caseId}/flows",
+    "service_workflow_id": "dea_sample_collection"
+  },
+  "extensions": [
+    {
+      "id": "authz",
+      "phase": "PRE_RESUME",
+      "properties": {
+        "QUEUED_EXTERNALLY": {
+          "submit": [
+            "dea"
+          ]
+        }
+      }
+    }
+  ]
+}

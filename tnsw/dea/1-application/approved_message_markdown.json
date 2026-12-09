@@ -1,4 +1,4 @@
 {
   "id": "dea-cinnamon-application--approved-message",
-  "template": "### Application Approved\n\nThe DEA officer has approved your cinnamon export application. DEA will now inspect the lots for the export quality certificate.\n\n{{with .userform}}* **DEA Registration No.**: [`{{.dea_registration_number}}`](copy:)\n{{end}}* **Status**: Approved"
+  "template": "### Application Approved\n\nThe DEA officer has approved your cinnamon export application. Next, pay the DEA inspection fee, unless you have already paid it. DEA then inspects the lots for the export quality certificate.\n\n{{with .userform}}* **DEA Registration No.**: [`{{.dea_registration_number}}`](copy:)\n{{end}}* **Status**: Approved"
 }

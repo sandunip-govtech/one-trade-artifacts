@@ -4825,46 +4825,256 @@
       "path": "dea/1-application/inspection_feedback_markdown.json"
     },
     {
+      "id": "dea-pay-inspection-fee-flow",
+      "kind": "workflow",
+      "version": "",
+      "path": "dea/2-payment_inspection_fee/workflow.json"
+    },
+    {
+      "id": "dea-pay-inspection-fee-flow",
+      "kind": "task_template",
+      "version": "",
+      "path": "dea/2-payment_inspection_fee/task_template.json"
+    },
+    {
+      "id": "dea-pay-inspection-fee-flow:render",
+      "kind": "generic_template",
+      "version": "",
+      "path": "dea/2-payment_inspection_fee/render.json"
+    },
+    {
+      "id": "dea-pay-inspection-fee--payment",
+      "kind": "subtask_template",
+      "version": "",
+      "path": "dea/2-payment_inspection_fee/payment.json"
+    },
+    {
+      "id": "dea-pay-inspection-fee--payment-details-markdown",
+      "kind": "generic_template",
+      "version": "",
+      "path": "dea/2-payment_inspection_fee/payment_details_markdown.json"
+    },
+    {
+      "id": "dea-pay-inspection-fee--select-method",
+      "kind": "subtask_template",
+      "version": "",
+      "path": "dea/2-payment_inspection_fee/select_method.json"
+    },
+    {
+      "id": "dea-pay-inspection-fee--select-method-form",
+      "kind": "generic_template",
+      "version": "",
+      "path": "dea/2-payment_inspection_fee/select_method_jsonform.json"
+    },
+    {
+      "id": "dea-pay-inspection-fee--upload-receipt",
+      "kind": "subtask_template",
+      "version": "",
+      "path": "dea/2-payment_inspection_fee/upload_receipt.json"
+    },
+    {
+      "id": "dea-pay-inspection-fee--upload-form",
+      "kind": "generic_template",
+      "version": "",
+      "path": "dea/2-payment_inspection_fee/upload_receipt_jsonform.json"
+    },
+    {
+      "id": "dea-pay-inspection-fee--review-receipt",
+      "kind": "subtask_template",
+      "version": "",
+      "path": "dea/2-payment_inspection_fee/review_receipt.json"
+    },
+    {
+      "id": "dea-pay-inspection-fee--confirm-payment",
+      "kind": "subtask_template",
+      "version": "",
+      "path": "dea/2-payment_inspection_fee/confirm_payment.json"
+    },
+    {
+      "id": "dea-pay-inspection-fee--pay-again",
+      "kind": "subtask_template",
+      "version": "",
+      "path": "dea/2-payment_inspection_fee/pay_again.json"
+    },
+    {
+      "id": "dea-pay-inspection-fee--pay-again-form",
+      "kind": "generic_template",
+      "version": "",
+      "path": "dea/2-payment_inspection_fee/pay_again_jsonform.json"
+    },
+    {
+      "id": "dea-pay-inspection-fee--receipt-instructions",
+      "kind": "generic_template",
+      "version": "",
+      "path": "dea/2-payment_inspection_fee/receipt_instructions_markdown.json"
+    },
+    {
+      "id": "dea-pay-inspection-fee--awaiting-officer",
+      "kind": "generic_template",
+      "version": "",
+      "path": "dea/2-payment_inspection_fee/awaiting_officer_markdown.json"
+    },
+    {
+      "id": "dea-pay-inspection-fee--not-received",
+      "kind": "generic_template",
+      "version": "",
+      "path": "dea/2-payment_inspection_fee/not_received_markdown.json"
+    },
+    {
+      "id": "dea-pay-inspection-fee--result-message",
+      "kind": "generic_template",
+      "version": "",
+      "path": "dea/2-payment_inspection_fee/result_message_markdown.json"
+    },
+    {
       "id": "dea-cinnamon-inspection-flow",
       "kind": "workflow",
       "version": "",
-      "path": "dea/2-inspection/workflow.json"
+      "path": "dea/6-decision/workflow.json"
     },
     {
       "id": "dea-cinnamon-inspection-flow",
       "kind": "task_template",
       "version": "",
-      "path": "dea/2-inspection/task_template.json"
+      "path": "dea/6-decision/task_template.json"
     },
     {
       "id": "dea-cinnamon-inspection-flow:render",
       "kind": "generic_template",
       "version": "",
-      "path": "dea/2-inspection/render.json"
+      "path": "dea/6-decision/render.json"
     },
     {
       "id": "dea-cinnamon-inspection--dea-inspection",
       "kind": "subtask_template",
       "version": "",
-      "path": "dea/2-inspection/dea_inspection.json"
+      "path": "dea/6-decision/dea_inspection.json"
     },
     {
       "id": "dea-cinnamon-inspection--waiting",
       "kind": "generic_template",
       "version": "",
-      "path": "dea/2-inspection/waiting_markdown.json"
+      "path": "dea/6-decision/waiting_markdown.json"
     },
     {
       "id": "dea-cinnamon-inspection--result",
       "kind": "generic_template",
       "version": "",
-      "path": "dea/2-inspection/result_markdown.json"
+      "path": "dea/6-decision/result_markdown.json"
     },
     {
       "id": "dea-cinnamon-export-cert",
       "kind": "workflow",
       "version": "",
       "path": "dea/dea_workflow.json"
+    },
+    {
+      "id": "dea-cinnamon-sample--dea-review",
+      "kind": "subtask_template",
+      "version": "",
+      "path": "dea/3-sample_collection/dea_review.json"
+    },
+    {
+      "id": "dea-cinnamon-sample-flow:render",
+      "kind": "generic_template",
+      "version": "",
+      "path": "dea/3-sample_collection/render.json"
+    },
+    {
+      "id": "dea-cinnamon-sample--result",
+      "kind": "generic_template",
+      "version": "",
+      "path": "dea/3-sample_collection/result_markdown.json"
+    },
+    {
+      "id": "dea-cinnamon-sample-flow",
+      "kind": "task_template",
+      "version": "",
+      "path": "dea/3-sample_collection/task_template.json"
+    },
+    {
+      "id": "dea-cinnamon-sample--waiting",
+      "kind": "generic_template",
+      "version": "",
+      "path": "dea/3-sample_collection/waiting_markdown.json"
+    },
+    {
+      "id": "dea-cinnamon-sample-flow",
+      "kind": "workflow",
+      "version": "",
+      "path": "dea/3-sample_collection/workflow.json"
+    },
+    {
+      "id": "dea-cinnamon-lab--dea-review",
+      "kind": "subtask_template",
+      "version": "",
+      "path": "dea/4-lab_testing/dea_review.json"
+    },
+    {
+      "id": "dea-cinnamon-lab-flow:render",
+      "kind": "generic_template",
+      "version": "",
+      "path": "dea/4-lab_testing/render.json"
+    },
+    {
+      "id": "dea-cinnamon-lab--result",
+      "kind": "generic_template",
+      "version": "",
+      "path": "dea/4-lab_testing/result_markdown.json"
+    },
+    {
+      "id": "dea-cinnamon-lab-flow",
+      "kind": "task_template",
+      "version": "",
+      "path": "dea/4-lab_testing/task_template.json"
+    },
+    {
+      "id": "dea-cinnamon-lab--waiting",
+      "kind": "generic_template",
+      "version": "",
+      "path": "dea/4-lab_testing/waiting_markdown.json"
+    },
+    {
+      "id": "dea-cinnamon-lab-flow",
+      "kind": "workflow",
+      "version": "",
+      "path": "dea/4-lab_testing/workflow.json"
+    },
+    {
+      "id": "dea-cinnamon-lot-inspection--dea-review",
+      "kind": "subtask_template",
+      "version": "",
+      "path": "dea/5-lot_inspection/dea_review.json"
+    },
+    {
+      "id": "dea-cinnamon-lot-inspection-flow:render",
+      "kind": "generic_template",
+      "version": "",
+      "path": "dea/5-lot_inspection/render.json"
+    },
+    {
+      "id": "dea-cinnamon-lot-inspection--result",
+      "kind": "generic_template",
+      "version": "",
+      "path": "dea/5-lot_inspection/result_markdown.json"
+    },
+    {
+      "id": "dea-cinnamon-lot-inspection-flow",
+      "kind": "task_template",
+      "version": "",
+      "path": "dea/5-lot_inspection/task_template.json"
+    },
+    {
+      "id": "dea-cinnamon-lot-inspection--waiting",
+      "kind": "generic_template",
+      "version": "",
+      "path": "dea/5-lot_inspection/waiting_markdown.json"
+    },
+    {
+      "id": "dea-cinnamon-lot-inspection-flow",
+      "kind": "workflow",
+      "version": "",
+      "path": "dea/5-lot_inspection/workflow.json"
     }
   ]
 }

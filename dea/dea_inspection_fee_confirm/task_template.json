@@ -1,0 +1,11 @@
+{
+  "id": "dea-inspection-fee-confirm--review",
+  "type": "APPLICATION",
+  "workflow_id": "dea-inspection-fee-confirm--review-workflow",
+  "render_config_id": "dea-inspection-fee-confirm--review:render",
+  "read": {
+    "roles": [
+      "officer"
+    ]
+  }
+}

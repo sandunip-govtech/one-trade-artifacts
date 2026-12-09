@@ -1,0 +1,89 @@
+{
+  "id": "dea-lab-testing--review:render",
+  "type": "APPLICATION",
+  "title": "DEA Cinnamon Lab Testing",
+  "files": [
+    "submission.edb_gi_authorisation",
+    "submission.proforma_invoice",
+    "submission.packing_list",
+    "reviewform.lab_report",
+    "payload.payload.lab_report"
+  ],
+  "sections": {
+    "status_message": {
+      "templateId": "dea-lab-testing--sent",
+      "title": "Status",
+      "projector": "MARKDOWN",
+      "visibleWhen": {
+        "states": [
+          "QUEUED_EXTERNALLY",
+          "COMPLETED"
+        ],
+        "requireDataKey": "reviewform"
+      }
+    },
+    "sample_summary": {
+      "templateId": "dea-sample-collection--sample-summary",
+      "title": "Inspection Sample",
+      "projector": "MARKDOWN",
+      "dataKey": "sample",
+      "visibleWhen": {
+        "states": [
+          "PENDING_USER",
+          "QUEUED_EXTERNALLY",
+          "COMPLETED"
+        ],
+        "requireDataKey": "sample"
+      }
+    },
+    "review_form": {
+      "templateId": "dea-lab-testing--lab-form",
+      "title": "Lab Testing",
+      "projector": "FORM",
+      "dataKey": "reviewform",
+      "handles": [
+        {
+          "command": "submit",
+          "label": "Submit Lab Results",
+          "element": "primary_action"
+        }
+      ]
+    },
+    "submission_view": {
+      "templateId": "dea-cinnamon-application--user-form",
+      "title": "Approved Application",
+      "projector": "FORM",
+      "dataKey": "submission"
+    }
+  },
+  "layouts": {
+    "1": [
+      "status_message",
+      "sample_summary",
+      "review_form",
+      "submission_view"
+    ]
+  },
+  "states": {
+    "PENDING_USER": {
+      "actions": [
+        {
+          "command": "submit"
+        }
+      ],
+      "order": {
+        "$ref": "#/layouts/1"
+      }
+    },
+    "QUEUED_EXTERNALLY": {
+      "order": {
+        "$ref": "#/layouts/1"
+      }
+    },
+    "COMPLETED": {
+      "order": {
+        "$ref": "#/layouts/1"
+      }
+    }
+  }
+}

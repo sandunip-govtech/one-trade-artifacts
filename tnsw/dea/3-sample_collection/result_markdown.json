@@ -1,0 +1,4 @@
+{
+  "id": "dea-cinnamon-sample--result",
+  "template": "{{with .sampleform}}### Sample Collected\n\nA DEA officer has drawn a sealed sample from your lots. It has gone to the DEA lab.\n\n* **Sample No.**: [`{{.sample_no}}`](copy:)\n* **Date Drawn**: `{{.date_drawn}}`\n* **Seal No.**: {{.seal_no}}{{end}}"
+}

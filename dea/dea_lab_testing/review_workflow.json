@@ -1,0 +1,63 @@
+{
+  "id": "dea-lab-testing--review-workflow",
+  "name": "DEA Cinnamon Lab Testing — Lab Results",
+  "nodes": [
+    {
+      "id": "start",
+      "type": "START"
+    },
+    {
+      "id": "lab_results",
+      "type": "TASK",
+      "task_template_id": "dea-lab-testing--lab-results",
+      "input_mapping": {
+        "submission?": "submission",
+        "submission.sample?": "sample",
+        "submission.sample.sample_no": "reviewform.sample_no"
+      },
+      "output_mapping": {
+        "__command": "command",
+        "sample_no": "reviewform.sample_no",
+        "moisture_pct": "reviewform.moisture_pct",
+        "volatile_oil_pct": "reviewform.volatile_oil_pct",
+        "extraneous_matter_pct": "reviewform.extraneous_matter_pct",
+        "lab_report": "reviewform.lab_report"
+      }
+    },
+    {
+      "id": "notify_decision",
+      "type": "TASK",
+      "task_template_id": "dea-lab-testing--notify-decision",
+      "input_mapping": {
+        "callbackToken": "callbackToken",
+        "reviewform?": "reviewform",
+        "submission?": "submission",
+        "submission.sample?": "sample",
+        "taskId": "taskId",
+        "command": "payload.command",
+        "reviewform": "payload.payload"
+      }
+    },
+    {
+      "id": "end",
+      "type": "END"
+    }
+  ],
+  "edges": [
+    {
+      "id": "e1",
+      "source_id": "start",
+      "target_id": "lab_results"
+    },
+    {
+      "id": "e2",
+      "source_id": "lab_results",
+      "target_id": "notify_decision"
+    },
+    {
+      "id": "e3",
+      "source_id": "notify_decision",
+      "target_id": "end"
+    }
+  ]
+}

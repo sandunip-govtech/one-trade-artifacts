@@ -1,0 +1,41 @@
+{
+  "id": "dea-cinnamon-lot-inspection-flow",
+  "name": "DEA Lot Inspection",
+  "nodes": [
+    {
+      "id": "start",
+      "type": "START"
+    },
+    {
+      "id": "dea_review",
+      "type": "TASK",
+      "name": "DEA Lot Inspection",
+      "task_template_id": "dea-cinnamon-lot-inspection--dea-review",
+      "input_mapping": {
+        "userform": "submission",
+        "sample": "submission.sample"
+      },
+      "output_mapping": {
+        "inspection_date": "lot_inspection.inspection_date",
+        "grades_confirmed": "lot_inspection.grades_confirmed",
+        "observations?": "lot_inspection.observations"
+      }
+    },
+    {
+      "id": "end",
+      "type": "END"
+    }
+  ],
+  "edges": [
+    {
+      "id": "e_start",
+      "source_id": "start",
+      "target_id": "dea_review"
+    },
+    {
+      "id": "e_end",
+      "source_id": "dea_review",
+      "target_id": "end"
+    }
+  ]
+}

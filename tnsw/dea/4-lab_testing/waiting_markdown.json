@@ -1,0 +1,4 @@
+{
+  "id": "dea-cinnamon-lab--waiting",
+  "template": "### Lab Testing\n\nThe DEA lab is testing {{with .submission}}{{with .sample}}sample [`{{.sample_no}}`](copy:){{else}}the sample{{end}}{{else}}the sample{{end}} for moisture, volatile oil and extraneous matter.\n\n* **Status**: Awaiting lab results\n* **Next Action**: No action required. You will be notified when it is done."
+}

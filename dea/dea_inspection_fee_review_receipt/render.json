@@ -1,0 +1,92 @@
+{
+  "id": "dea-inspection-fee-review-receipt--review:render",
+  "type": "APPLICATION",
+  "title": "DEA Payment Receipt Verification",
+  "files": [
+    "submission.payment_slip"
+  ],
+  "sections": {
+    "previous_review": {
+      "templateId": "dea-inspection-fee-review-receipt--previous-review",
+      "title": "Previous Review",
+      "projector": "MARKDOWN",
+      "dataKey": "previous_payment_feedback",
+      "visibleWhen": {
+        "states": [
+          "PENDING_USER"
+        ],
+        "requireDataKey": "previous_payment_feedback"
+      }
+    },
+    "payment_details": {
+      "templateId": "dea-inspection-fee-review-receipt--payment-details",
+      "title": "Payment Details",
+      "projector": "MARKDOWN",
+      "dataKey": "submission"
+    },
+    "submission_view": {
+      "templateId": "dea-pay-inspection-fee--upload-form",
+      "title": "Uploaded Payment Receipt",
+      "projector": "FORM",
+      "dataKey": "submission"
+    },
+    "review_form": {
+      "templateId": "dea-pay-inspection-fee--review-form",
+      "title": "Officer Review",
+      "projector": "FORM",
+      "dataKey": "reviewform",
+      "handles": [
+        {
+          "command": "submit",
+          "label": "Submit Review",
+          "element": "primary_action"
+        }
+      ]
+    },
+    "status_message": {
+      "templateId": "dea-inspection-fee-review-receipt--submission-view",
+      "title": "Review Status",
+      "projector": "MARKDOWN",
+      "visibleWhen": {
+        "states": [
+          "QUEUED_EXTERNALLY"
+        ],
+        "requireDataKey": "callbackToken"
+      }
+    },
+    "awaiting_resubmission": {
+      "templateId": "dea-inspection-fee-review-receipt--awaiting-resubmission",
+      "title": "Review Status",
+      "projector": "MARKDOWN",
+      "dataKey": "reviewform",
+      "visibleWhen": {
+        "states": [
+          "QUEUED_EXTERNALLY"
+        ],
+        "requireDataKey": "replyToken"
+      }
+    }
+  },
+  "layouts": {
+    "review": [
+      "previous_review",
+      "payment_details",
+      "submission_view",
+      "review_form",
+      "status_message",
+      "awaiting_resubmission"
+    ]
+  },
+  "states": {
+    "PENDING_USER": {
+      "actions": [
+        {
+          "command": "submit"
+        }
+      ],
+      "order": {
+        "$ref": "#/layouts/review"
+      }
+    }
+  }
+}

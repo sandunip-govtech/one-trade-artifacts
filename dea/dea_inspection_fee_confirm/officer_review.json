@@ -1,0 +1,28 @@
+{
+  "id": "dea-inspection-fee-confirm--officer-review",
+  "task_type": "USER_INPUT",
+  "output_namespace": "reviewform",
+  "plugin_properties": {
+    "user_jsonforms_id": "dea-pay-inspection-fee--confirm-form"
+  },
+  "extensions": [
+    {
+      "id": "authz",
+      "phase": "PRE_RESUME",
+      "properties": {
+        "PENDING_USER": {
+          "submit": [
+            "officer"
+          ]
+        }
+      }
+    },
+    {
+      "id": "payload_schema",
+      "phase": "PRE_RESUME",
+      "properties": {
+        "form": "dea-pay-inspection-fee--confirm-form"
+      }
+    }
+  ]
+}

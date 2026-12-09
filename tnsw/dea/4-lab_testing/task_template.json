@@ -1,0 +1,12 @@
+{
+  "id": "dea-cinnamon-lab-flow",
+  "type": "APPLICATION",
+  "workflow_id": "dea-cinnamon-lab-flow",
+  "render_config_id": "dea-cinnamon-lab-flow:render",
+  "read": {
+    "roles": [
+      "trader",
+      "cha"
+    ]
+  }
+}

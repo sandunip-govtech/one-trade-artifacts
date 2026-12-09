@@ -1,0 +1,195 @@
+{
+  "id": "dea-sample-collection--sample-form",
+  "title": "Record the Inspection Sample",
+  "schema": {
+    "type": "object",
+    "properties": {
+      "sample_no": {
+        "type": "string",
+        "title": "Sample No.",
+        "readOnly": true,
+        "example": "DEA/SMP/2026/00001"
+      },
+      "date_drawn": {
+        "type": "string",
+        "format": "date",
+        "title": "Date Drawn",
+        "example": "2026-12-10"
+      },
+      "lots": {
+        "type": "array",
+        "title": "Lots Sampled",
+        "readOnly": true,
+        "items": {
+          "type": "object",
+          "properties": {
+            "hs_code": {
+              "type": "string",
+              "title": "HS Code",
+              "oneOf": [
+                {
+                  "const": "0906.11.00",
+                  "title": "0906.11.00 - Cinnamon, neither crushed nor ground"
+                },
+                {
+                  "const": "0906.20.00",
+                  "title": "0906.20.00 - Cinnamon, crushed or ground"
+                }
+              ],
+              "readOnly": true
+            },
+            "product_form": {
+              "type": "string",
+              "title": "Product Form",
+              "oneOf": [
+                {
+                  "const": "quills",
+                  "title": "Quills"
+                },
+                {
+                  "const": "quillings",
+                  "title": "Quillings"
+                },
+                {
+                  "const": "featherings",
+                  "title": "Featherings"
+                },
+                {
+                  "const": "chips",
+                  "title": "Chips"
+                },
+                {
+                  "const": "powder",
+                  "title": "Powder"
+                }
+              ],
+              "readOnly": true
+            },
+            "grade": {
+              "type": "string",
+              "title": "Declared Grade",
+              "oneOf": [
+                {
+                  "const": "ALBA",
+                  "title": "Alba"
+                },
+                {
+                  "const": "C5_SPECIAL",
+                  "title": "C5 Special"
+                },
+                {
+                  "const": "C5",
+                  "title": "C5"
+                },
+                {
+                  "const": "C4",
+                  "title": "C4"
+                },
+                {
+                  "const": "M5",
+                  "title": "M5"
+                },
+                {
+                  "const": "M4",
+                  "title": "M4"
+                },
+                {
+                  "const": "H1",
+                  "title": "H1"
+                },
+                {
+                  "const": "H2",
+                  "title": "H2"
+                },
+                {
+                  "const": "not_graded",
+                  "title": "Not graded"
+                }
+              ],
+              "readOnly": true
+            },
+            "net_weight_kg": {
+              "type": "number",
+              "title": "Net Weight (kg)",
+              "readOnly": true
+            },
+            "number_of_packages": {
+              "type": "integer",
+              "title": "Number of Packages",
+              "readOnly": true
+            },
+            "packaging": {
+              "type": "string",
+              "title": "Packaging",
+              "oneOf": [
+                {
+                  "const": "bales",
+                  "title": "Bales"
+                },
+                {
+                  "const": "cartons",
+                  "title": "Cartons"
+                },
+                {
+                  "const": "pp_bags",
+                  "title": "PP Bags"
+                }
+              ],
+              "readOnly": true
+            }
+          }
+        }
+      },
+      "seal_no": {
+        "type": "string",
+        "title": "Sample Seal No.",
+        "example": "SEAL-004512"
+      },
+      "drawn_by": {
+        "type": "string",
+        "title": "Drawn By (Officer Name)",
+        "example": "K. Perera"
+      }
+    },
+    "required": [
+      "sample_no",
+      "date_drawn",
+      "seal_no",
+      "drawn_by"
+    ]
+  },
+  "uiSchema": {
+    "type": "VerticalLayout",
+    "elements": [
+      {
+        "type": "Label",
+        "text": "Draw a sealed sample from the lots below, then record it here. The sample goes to the lab with this sample number."
+      },
+      {
+        "type": "Control",
+        "scope": "#/properties/sample_no"
+      },
+      {
+        "type": "HorizontalLayout",
+        "elements": [
+          {
+            "type": "Control",
+            "scope": "#/properties/date_drawn"
+          },
+          {
+            "type": "Control",
+            "scope": "#/properties/seal_no"
+          },
+          {
+            "type": "Control",
+            "scope": "#/properties/drawn_by"
+          }
+        ]
+      },
+      {
+        "type": "Control",
+        "scope": "#/properties/lots"
+      }
+    ]
+  }
+}

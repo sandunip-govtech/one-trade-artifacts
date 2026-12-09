@@ -1,0 +1,12 @@
+{
+  "id": "dea-pay-inspection-fee-flow",
+  "type": "PAYMENT",
+  "workflow_id": "dea-pay-inspection-fee-flow",
+  "render_config_id": "dea-pay-inspection-fee-flow:render",
+  "read": {
+    "roles": [
+      "trader",
+      "cha"
+    ]
+  }
+}

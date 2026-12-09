@@ -1,0 +1,41 @@
+{
+  "id": "dea-cinnamon-sample-flow",
+  "name": "DEA Sample Collection",
+  "nodes": [
+    {
+      "id": "start",
+      "type": "START"
+    },
+    {
+      "id": "dea_review",
+      "type": "TASK",
+      "name": "DEA Sample Collection",
+      "task_template_id": "dea-cinnamon-sample--dea-review",
+      "input_mapping": {
+        "userform": "submission"
+      },
+      "output_mapping": {
+        "sample_no": "sample.sample_no",
+        "date_drawn": "sample.date_drawn",
+        "seal_no": "sample.seal_no",
+        "drawn_by": "sample.drawn_by"
+      }
+    },
+    {
+      "id": "end",
+      "type": "END"
+    }
+  ],
+  "edges": [
+    {
+      "id": "e_start",
+      "source_id": "start",
+      "target_id": "dea_review"
+    },
+    {
+      "id": "e_end",
+      "source_id": "dea_review",
+      "target_id": "end"
+    }
+  ]
+}

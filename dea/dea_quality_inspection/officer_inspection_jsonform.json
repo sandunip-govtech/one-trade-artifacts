@@ -1,14 +1,20 @@
 {
   "id": "dea-quality-inspection--officer-form",
-  "title": "DEA Cinnamon Quality Inspection",
+  "title": "DEA Cinnamon Quality Decision",
   "schema": {
     "type": "object",
     "properties": {
+      "sample_no": {
+        "type": "string",
+        "title": "Sample No.",
+        "readOnly": true,
+        "example": "DEA/SMP/2026/00001"
+      },
       "inspection_date": {
         "type": "string",
         "format": "date",
         "title": "Date of Inspection",
-        "example": "2026-12-10"
+        "readOnly": true
       },
       "moisture_pct": {
         "type": "number",
@@ -16,7 +22,7 @@
         "description": "At most 14% to issue the certificate.",
         "minimum": 0,
         "maximum": 100,
-        "example": 12.5
+        "readOnly": true
       },
       "volatile_oil_pct": {
         "type": "number",
@@ -24,7 +30,7 @@
         "description": "At least 1.0% to issue the certificate.",
         "minimum": 0,
         "maximum": 100,
-        "example": 1.4
+        "readOnly": true
       },
       "extraneous_matter_pct": {
         "type": "number",
@@ -32,18 +38,24 @@
         "description": "At most 1% to issue the certificate.",
         "minimum": 0,
         "maximum": 100,
-        "example": 0.5
+        "readOnly": true
       },
       "grades_confirmed": {
         "type": "boolean",
-        "title": "I confirm every lot matches its declared product form and grade",
-        "default": false
+        "title": "Every lot matches its declared product form and grade (from the lot inspection)",
+        "readOnly": true
+      },
+      "inspection_observations": {
+        "type": "string",
+        "title": "Inspection Observations",
+        "readOnly": true
       },
       "inspection_report": {
         "type": "string",
         "format": "file",
-        "title": "Inspection Report (PDF)",
-        "description": "The signed inspection report. The exporter can download it.",
+        "title": "Lab Report (PDF)",
+        "description": "From the lab results. The exporter can download it.",
+        "readOnly": true,
         "x-file": {
           "accept": ".pdf"
         }
@@ -63,12 +75,6 @@
         ],
         "example": "approve"
       },
-      "certificate_no": {
-        "type": "string",
-        "title": "Quality Certificate No. (required if Approve)",
-        "pattern": "^DEA/CQC/[0-9]{4}/[0-9]{5}$",
-        "example": "DEA/CQC/2026/00042"
-      },
       "remarks": {
         "type": "string",
         "title": "Remarks for the Exporter (required if Needs More Information)",
@@ -76,6 +82,7 @@
       }
     },
     "required": [
+      "sample_no",
       "inspection_date",
       "moisture_pct",
       "volatile_oil_pct",
@@ -110,10 +117,7 @@
             "grades_confirmed": {
               "const": true
             }
-          },
-          "required": [
-            "certificate_no"
-          ]
+          }
         }
       },
       {
@@ -140,11 +144,11 @@
     "elements": [
       {
         "type": "Group",
-        "label": "Results",
+        "label": "Lab Results",
         "elements": [
           {
             "type": "Control",
-            "scope": "#/properties/inspection_date"
+            "scope": "#/properties/sample_no"
           },
           {
             "type": "HorizontalLayout",
@@ -165,11 +169,28 @@
           },
           {
             "type": "Control",
+            "scope": "#/properties/inspection_report"
+          }
+        ]
+      },
+      {
+        "type": "Group",
+        "label": "Lot Inspection",
+        "elements": [
+          {
+            "type": "Control",
+            "scope": "#/properties/inspection_date"
+          },
+          {
+            "type": "Control",
             "scope": "#/properties/grades_confirmed"
           },
           {
             "type": "Control",
-            "scope": "#/properties/inspection_report"
+            "scope": "#/properties/inspection_observations",
+            "options": {
+              "multi": true
+            }
           }
         ]
       },
@@ -180,19 +201,6 @@
           {
             "type": "Control",
             "scope": "#/properties/inspection_outcome"
-          },
-          {
-            "type": "Control",
-            "scope": "#/properties/certificate_no",
-            "rule": {
-              "effect": "SHOW",
-              "condition": {
-                "scope": "#/properties/inspection_outcome",
-                "schema": {
-                  "const": "approve"
-                }
-              }
-            }
           },
           {
             "type": "Control",

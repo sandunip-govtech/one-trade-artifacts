@@ -1,0 +1,4 @@
+{
+  "id": "dea-lot-inspection--sent",
+  "template": "{{with .reviewform}}The lot inspection has been sent to NSW. The application goes on to the quality decision.{{end}}"
+}

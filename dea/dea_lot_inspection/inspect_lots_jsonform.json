@@ -1,0 +1,65 @@
+{
+  "id": "dea-lot-inspection--inspection-form",
+  "title": "Lot Inspection",
+  "schema": {
+    "type": "object",
+    "properties": {
+      "sample_no": {
+        "type": "string",
+        "title": "Sample No.",
+        "readOnly": true,
+        "example": "DEA/SMP/2026/00001"
+      },
+      "inspection_date": {
+        "type": "string",
+        "format": "date",
+        "title": "Date of Inspection",
+        "example": "2026-12-10"
+      },
+      "grades_confirmed": {
+        "type": "boolean",
+        "title": "Every lot matches its declared product form and grade",
+        "default": false
+      },
+      "observations": {
+        "type": "string",
+        "title": "Observations",
+        "description": "What the officer found, especially for any lot that does not match its declared form or grade.",
+        "example": "Quills are evenly rolled and match the declared C5 grade."
+      }
+    },
+    "required": [
+      "sample_no",
+      "inspection_date",
+      "grades_confirmed"
+    ]
+  },
+  "uiSchema": {
+    "type": "VerticalLayout",
+    "elements": [
+      {
+        "type": "Label",
+        "text": "Inspect each lot against the product form and grade declared in the application below."
+      },
+      {
+        "type": "Control",
+        "scope": "#/properties/sample_no"
+      },
+      {
+        "type": "Control",
+        "scope": "#/properties/inspection_date"
+      },
+      {
+        "type": "Control",
+        "scope": "#/properties/grades_confirmed"
+      },
+      {
+        "type": "Control",
+        "scope": "#/properties/observations",
+        "options": {
+          "multi": true
+        }
+      }
+    ]
+  }
+}

@@ -1,0 +1,4 @@
+{
+  "id": "dea-pay-inspection-fee--payment-details-markdown",
+  "template": "### Inspection Fee Details\n\nDEA inspects the cinnamon lots once this fee is paid. Please use the following payment reference number to make the payment via GovPay option in your banking app.\n\n* **Reference Number**: [`{{.reference_number}}`](copy:)\n* **Amount**: **{{.amount}} {{.currency}}**"
+}

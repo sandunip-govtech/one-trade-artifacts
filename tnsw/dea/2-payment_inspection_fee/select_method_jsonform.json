@@ -1,0 +1,43 @@
+{
+  "id": "dea-pay-inspection-fee--select-method-form",
+  "title": "Select Payment Gateway",
+  "schema": {
+    "type": "object",
+    "required": [
+      "selected_method"
+    ],
+    "properties": {
+      "selected_method": {
+        "type": "string",
+        "title": "Payment Method",
+        "oneOf": [
+          {
+            "const": "govpay",
+            "title": "GovPay (Bank/ATM/Online) [Offline Instructions]"
+          },
+          {
+            "const": "payment_slip",
+            "title": "Bank Transfer (Upload Payment Receipt)"
+          },
+          {
+            "const": "officer_confirm",
+            "title": "Pay at the DEA Counter (Officer Confirms Payment)"
+          }
+        ]
+      }
+    }
+  },
+  "uiSchema": {
+    "type": "VerticalLayout",
+    "elements": [
+      {
+        "type": "Label",
+        "text": "Please select the preferred payment method. The next screen will show you the payment amount and instructions for completing the payment."
+      },
+      {
+        "type": "Control",
+        "scope": "#/properties/selected_method"
+      }
+    ]
+  }
+}

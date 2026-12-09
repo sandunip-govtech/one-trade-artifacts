@@ -1,0 +1,4 @@
+{
+  "id": "dea-cinnamon-inspection--waiting",
+  "template": "### Quality Decision\n\nThe sample has been tested and the lots inspected. A DEA officer now decides whether to issue the export quality certificate.\n\n{{with .submission}}{{with .sample}}* **Sample No.**: [`{{.sample_no}}`](copy:)\n{{end}}* **Lots**: {{len .lots}}\n{{end}}* **Status**: Awaiting the DEA decision\n* **Next Action**: No action required. You will be notified when it is done."
+}

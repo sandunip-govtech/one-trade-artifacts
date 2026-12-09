@@ -1,0 +1,4 @@
+{
+  "id": "dea-lab-testing--sent",
+  "template": "{{with .reviewform}}The lab results for sample [`{{.sample_no}}`](copy:) have been sent to NSW. The lots go on to the DEA inspection.{{end}}"
+}

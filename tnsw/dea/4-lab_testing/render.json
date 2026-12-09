@@ -1,0 +1,52 @@
+{
+  "id": "dea-cinnamon-lab-flow:render",
+  "type": "APPLICATION",
+  "title": "[DEA] Cinnamon Lab Testing",
+  "files": [
+    "submission.edb_gi_authorisation",
+    "submission.proforma_invoice",
+    "submission.packing_list",
+    "labform.lab_report"
+  ],
+  "sections": {
+    "waiting_message": {
+      "templateId": "dea-cinnamon-lab--waiting",
+      "title": "Status",
+      "projector": "MARKDOWN",
+      "visibleWhen": {
+        "states": [
+          "QUEUED_EXTERNALLY"
+        ]
+      }
+    },
+    "result_message": {
+      "templateId": "dea-cinnamon-lab--result",
+      "title": "Result",
+      "projector": "MARKDOWN",
+      "visibleWhen": {
+        "states": [
+          "COMPLETED"
+        ],
+        "requireDataKey": "labform"
+      }
+    }
+  },
+  "layouts": {
+    "1": [
+      "result_message",
+      "waiting_message"
+    ]
+  },
+  "states": {
+    "QUEUED_EXTERNALLY": {
+      "order": {
+        "$ref": "#/layouts/1"
+      }
+    },
+    "COMPLETED": {
+      "order": {
+        "$ref": "#/layouts/1"
+      }
+    }
+  }
+}

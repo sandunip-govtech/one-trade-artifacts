@@ -1,0 +1,4 @@
+{
+  "id": "dea-cinnamon-lab--result",
+  "template": "{{with .labform}}### Lab Results\n\n* **Moisture**: {{.moisture_pct}}% (at most 14%)\n* **Volatile Oil**: {{.volatile_oil_pct}}% (at least 1.0%)\n* **Extraneous Matter**: {{.extraneous_matter_pct}}% (at most 1%)\n* **Lab Report**: [Download the lab report](files:{{.lab_report}})\n\nDEA decides on the certificate after it has inspected the lots.{{end}}"
+}

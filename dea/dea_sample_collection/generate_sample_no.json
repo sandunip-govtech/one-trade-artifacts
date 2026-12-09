@@ -1,0 +1,14 @@
+{
+  "id": "dea-sample-collection--generate-sample-no",
+  "task_type": "REFID_GENERATOR",
+  "output_namespace": "refid",
+  "plugin_properties": {
+    "ids": [
+      {
+        "path": "/sample_no",
+        "issuer": "DEA",
+        "id_type": "sample_no"
+      }
+    ]
+  }
+}

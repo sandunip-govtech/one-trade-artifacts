@@ -1,0 +1,4 @@
+{
+  "id": "dea-cinnamon-lot-inspection--result",
+  "template": "{{with .lotform}}### Lots Inspected\n\n* **Date of Inspection**: `{{.inspection_date}}`\n* **Lots Match Their Declared Form and Grade**: {{if .grades_confirmed}}Yes{{else}}No{{end}}\n{{with .observations}}* **Observations**: {{.}}\n{{end}}\nDEA now decides on the quality certificate.{{end}}"
+}

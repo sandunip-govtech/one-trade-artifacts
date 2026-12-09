@@ -1,0 +1,4 @@
+{
+  "id": "dea-sample-collection--sample-summary",
+  "template": "* **Sample No.**: [`{{.sample_no}}`](copy:)\n* **Date Drawn**: `{{.date_drawn}}`\n* **Seal No.**: {{.seal_no}}\n* **Drawn By**: {{.drawn_by}}"
+}

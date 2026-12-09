@@ -1,0 +1,62 @@
+{
+  "id": "dea-lot-inspection--review-workflow",
+  "name": "DEA Cinnamon Lot Inspection — Officer Inspection",
+  "nodes": [
+    {
+      "id": "start",
+      "type": "START"
+    },
+    {
+      "id": "inspect_lots",
+      "type": "TASK",
+      "task_template_id": "dea-lot-inspection--inspect-lots",
+      "input_mapping": {
+        "submission?": "submission",
+        "submission.sample?": "sample",
+        "submission.sample.sample_no": "reviewform.sample_no"
+      },
+      "output_mapping": {
+        "__command": "command",
+        "sample_no": "reviewform.sample_no",
+        "inspection_date": "reviewform.inspection_date",
+        "grades_confirmed": "reviewform.grades_confirmed",
+        "observations?": "reviewform.observations"
+      }
+    },
+    {
+      "id": "notify_decision",
+      "type": "TASK",
+      "task_template_id": "dea-lot-inspection--notify-decision",
+      "input_mapping": {
+        "callbackToken": "callbackToken",
+        "reviewform?": "reviewform",
+        "submission?": "submission",
+        "submission.sample?": "sample",
+        "taskId": "taskId",
+        "command": "payload.command",
+        "reviewform": "payload.payload"
+      }
+    },
+    {
+      "id": "end",
+      "type": "END"
+    }
+  ],
+  "edges": [
+    {
+      "id": "e1",
+      "source_id": "start",
+      "target_id": "inspect_lots"
+    },
+    {
+      "id": "e2",
+      "source_id": "inspect_lots",
+      "target_id": "notify_decision"
+    },
+    {
+      "id": "e3",
+      "source_id": "notify_decision",
+      "target_id": "end"
+    }
+  ]
+}

@@ -1,0 +1,12 @@
+{
+  "id": "dea-cinnamon-lot-inspection-flow",
+  "type": "APPLICATION",
+  "workflow_id": "dea-cinnamon-lot-inspection-flow",
+  "render_config_id": "dea-cinnamon-lot-inspection-flow:render",
+  "read": {
+    "roles": [
+      "trader",
+      "cha"
+    ]
+  }
+}

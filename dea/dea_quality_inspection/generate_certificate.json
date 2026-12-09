@@ -1,0 +1,9 @@
+{
+  "id": "dea-quality-inspection--generate-certificate",
+  "task_type": "HTML_DOCUMENT_GENERATOR",
+  "output_namespace": "certificate_document",
+  "plugin_properties": {
+    "template_id": "dea-quality-certificate--html",
+    "filename": "dea-quality-certificate.html"
+  }
+}

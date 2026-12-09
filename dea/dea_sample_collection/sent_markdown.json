@@ -1,0 +1,4 @@
+{
+  "id": "dea-sample-collection--sent",
+  "template": "{{with .reviewform}}The sample record has been sent to NSW. Sample [`{{.sample_no}}`](copy:) now goes to the lab.{{end}}"
+}

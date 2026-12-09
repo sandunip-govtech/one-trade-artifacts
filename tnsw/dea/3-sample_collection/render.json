@@ -1,0 +1,51 @@
+{
+  "id": "dea-cinnamon-sample-flow:render",
+  "type": "APPLICATION",
+  "title": "[DEA] Cinnamon Sample Collection",
+  "files": [
+    "submission.edb_gi_authorisation",
+    "submission.proforma_invoice",
+    "submission.packing_list"
+  ],
+  "sections": {
+    "waiting_message": {
+      "templateId": "dea-cinnamon-sample--waiting",
+      "title": "Status",
+      "projector": "MARKDOWN",
+      "visibleWhen": {
+        "states": [
+          "QUEUED_EXTERNALLY"
+        ]
+      }
+    },
+    "result_message": {
+      "templateId": "dea-cinnamon-sample--result",
+      "title": "Result",
+      "projector": "MARKDOWN",
+      "visibleWhen": {
+        "states": [
+          "COMPLETED"
+        ],
+        "requireDataKey": "sampleform"
+      }
+    }
+  },
+  "layouts": {
+    "1": [
+      "result_message",
+      "waiting_message"
+    ]
+  },
+  "states": {
+    "QUEUED_EXTERNALLY": {
+      "order": {
+        "$ref": "#/layouts/1"
+      }
+    },
+    "COMPLETED": {
+      "order": {
+        "$ref": "#/layouts/1"
+      }
+    }
+  }
+}

@@ -1,0 +1,4 @@
+{
+  "id": "dea-pay-inspection-fee--result-message",
+  "template": "{{if eq .payment_status \"success\"}}### Payment Successful\n\nYour DEA inspection fee payment has been successfully processed and verified.\n\n{{with .payment}}{{with .reference_number}}* **Reference Number**: {{.}}\n{{end}}{{with .amount}}* **Amount Paid**: {{$.payment.currency}} {{.}}\n{{end}}{{end}}* **Status**: Completed\n\nNo further action is required for this step. DEA will now inspect the cinnamon lots.{{else}}### ⚠️ Payment not completed\n\nThe GovPay payment {{if eq .payment_status \"cancelled\"}}was cancelled{{else}}did not go through{{end}}, and no fee has been taken. A new payment step has been opened: pay the inspection fee there.{{end}}"
+}

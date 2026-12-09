@@ -1,0 +1,28 @@
+{
+  "id": "dea-pay-inspection-fee--review-receipt",
+  "task_type": "EXTERNAL_REVIEW",
+  "output_namespace": "payment_review",
+  "plugin_properties": {
+    "officer_jsonforms_id": "dea-pay-inspection-fee--review-form",
+    "service_id": "dea",
+    "path": "/api/v1/internal/cases/{caseId}/flows",
+    "service_workflow_id": "dea_inspection_fee_review_receipt",
+    "reply_command": "resubmit"
+  },
+  "extensions": [
+    {
+      "id": "authz",
+      "phase": "PRE_RESUME",
+      "properties": {
+        "QUEUED_EXTERNALLY": {
+          "success": [
+            "dea"
+          ],
+          "needs_more_info": [
+            "dea"
+          ]
+        }
+      }
+    }
+  ]
+}
