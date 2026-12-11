@@ -15,7 +15,7 @@ import sys
 from pathlib import Path
 
 # An EXTERNAL_REVIEW step's service_id names the agency; its tasks live in <service_id>/.
-AGENCIES = {"cda", "efc", "fcau", "npqs", "sltb"}
+AGENCIES = {"cda", "efc", "fcau", "npqs", "sltb", "dea"}
 AGENCY_DIRS = AGENCIES
 
 
