@@ -72,8 +72,18 @@
         "submission?": "submission",
         "taskId": "taskId",
         "reviewform.inspection_outcome": "payload.command",
-        "reviewform": "payload.payload",
-        "submission.sample?": "sample"
+        "reviewform.inspection_outcome?": "payload.payload.inspection_outcome",
+        "submission.sample?": "sample",
+        "reviewform.sample_no": "payload.payload.sample_no",
+        "reviewform.inspection_date": "payload.payload.inspection_date",
+        "reviewform.moisture_pct": "payload.payload.moisture_pct",
+        "reviewform.volatile_oil_pct": "payload.payload.volatile_oil_pct",
+        "reviewform.extraneous_matter_pct": "payload.payload.extraneous_matter_pct",
+        "reviewform.grades_confirmed": "payload.payload.grades_confirmed",
+        "reviewform.inspection_observations?": "payload.payload.inspection_observations",
+        "reviewform.remarks?": "payload.payload.remarks",
+        "reviewform.certificate_no?": "payload.payload.certificate_no",
+        "reviewform.certificate_file?": "payload.payload.certificate_file"
       }
     },
     {

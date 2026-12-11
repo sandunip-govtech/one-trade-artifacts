@@ -27,8 +27,7 @@
         "extraneous_matter_pct": "inspectionform.extraneous_matter_pct",
         "certificate_no?": "inspectionform.certificate_no",
         "certificate_file?": "inspectionform.certificate_file",
-        "remarks?": "inspectionform.remarks",
-        "inspection_report": "inspectionform.inspection_report"
+        "remarks?": "inspectionform.remarks"
       }
     },
     {

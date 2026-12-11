@@ -6,7 +6,6 @@
     "submission.edb_gi_authorisation",
     "submission.proforma_invoice",
     "submission.packing_list",
-    "inspectionform.inspection_report",
     "inspectionform.certificate_file",
     "submission.lab.lab_report"
   ],

@@ -1,0 +1,26 @@
+{{with .inspectionform}}{{if eq .inspection_outcome "approve"}}### Quality Certificate Issued
+
+Your cinnamon lots passed the DEA quality inspection.
+
+* **Certificate No.**: [`{{.certificate_no}}`](copy:)
+{{with .certificate_file}}* **Quality Certificate**: [Open the quality certificate](files:{{.}})
+{{end}}{{with .sample_no}}* **Sample No.**: [`{{.}}`](copy:)
+{{end}}* **Inspection Date**: `{{.inspection_date}}`
+* **Moisture**: {{.moisture_pct}}%
+* **Volatile Oil**: {{.volatile_oil_pct}}%
+* **Extraneous Matter**: {{.extraneous_matter_pct}}%
+* **Grades Confirmed**: {{if .grades_confirmed}}Yes{{else}}No{{end}}
+{{with $.submission.lab.lab_report}}* **Lab Report**: [Download the lab report](files:{{.}})
+{{end}}* **Status**: Approved{{else}}### More Information Needed
+
+The DEA officer could not issue the certificate. Correct your application as the remarks describe and resubmit it.
+
+* **Remarks**: {{.remarks}}
+{{with .sample_no}}* **Sample No.**: [`{{.}}`](copy:)
+{{end}}* **Inspection Date**: `{{.inspection_date}}`
+* **Moisture**: {{.moisture_pct}}%
+* **Volatile Oil**: {{.volatile_oil_pct}}%
+* **Extraneous Matter**: {{.extraneous_matter_pct}}%
+* **Grades Confirmed**: {{if .grades_confirmed}}Yes{{else}}No{{end}}
+{{with $.submission.lab.lab_report}}* **Lab Report**: [Download the lab report](files:{{.}})
+{{end}}* **Status**: Returned to the application step{{end}}{{end}}

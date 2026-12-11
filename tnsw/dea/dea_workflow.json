@@ -103,7 +103,6 @@
         "inspectionform.inspection_outcome": "dea.inspection_outcome",
         "inspectionform.remarks?": "dea.inspection_remarks",
         "inspectionform.certificate_no?": "dea.certificate_no",
-        "inspectionform.inspection_report?": "dea.inspection_report",
         "inspectionform.certificate_file?": "dea.certificate_file"
       }
     },

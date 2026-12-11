@@ -7,7 +7,6 @@
     "submission.proforma_invoice",
     "submission.packing_list",
     "reviewform.inspection_report",
-    "payload.payload.inspection_report",
     "certificate_document.key",
     "reviewform.certificate_file",
     "payload.payload.certificate_file",
